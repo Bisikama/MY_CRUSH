@@ -3,12 +3,12 @@
 > **Mục đích:** Mô tả kiến trúc module, hợp đồng giao diện và hướng dẫn bảo trì/nâng cấp cho màn hình Sảnh chờ Quiz Battle (`/play`) để lập trình viên và AI agent có thể chỉnh sửa hoặc thay thế từng phần an toàn.
 > **Đối tượng:** Chủ dự án, lập trình viên frontend và AI coding agent.
 > **Trạng thái:** `current`.
-> **Cập nhật:** 2026-11-26.
+> **Cập nhật:** 2026-11-29.
 > **Liên quan:** [Mục lục](../README.md), [Luật Quiz](quiz.md), [Quyết định kiến trúc](../architecture/decisions.md#ui-lab), [Quy định tài liệu](../documentation-guide.md).
 
 ## Phạm vi và ngữ cảnh
 
-- **Phạm vi hiện thực:** Đã triển khai trong **`apps/ui-lab`** (cổng `3100`) để duyệt thiết kế và kiểm thử độc lập theo ranh giới UI Lab. Chưa chuyển sang `apps/web`.
+- **Phạm vi hiện thực:** Đã triển khai trong **`apps/ui-lab`** (cổng `3100`) và **đã tích hợp hoàn chỉnh sang `apps/web`** (cổng `3000`) cho cả hai trạng thái `/play` (chưa có phiên `entry/` Vũ trụ Tri thức và đã có phiên `lobby/` Variant 2B), nối trực tiếp với `matchesCasualQuestion`, REST API và Socket.IO thật của web chính.
 - **Phong cách chốt:** **Variant 2B — Vibrant Rainbow Toybox** (bầu trời xanh ban ngày có mặt trời tỏa tia xoay dịu, cầu vồng pastel, mây trôi nhiều lớp, 3 thẻ Mode 3D nổi khối, bảng Match Setup 3 vùng với các ô chọn màu sắc sinh động, nút CTA vàng mật ong và thẻ vé mời 6 ô mã phòng).
 - **Ngôn ngữ:** Toàn bộ nhãn giao diện dùng `useI18n()` (`vi` / `en`). Nội dung bộ câu hỏi (`title`, `category`, `topic`, `prompt`, `options`, `explanation`) giữ nguyên theo dữ liệu nguồn.
 
@@ -25,6 +25,18 @@ Toàn bộ giao diện Sảnh chờ được tách gọn thành 1 orchestrator v
 | `lobby/quiz-match-setup-card.tsx`                              | **Bảng thiết lập 3 vùng:**<br>1. Dual 3D Color Tiles (_Trải nghiệm_ & _Không gian chơi_)<br>2. Khay lọc xanh pastel (_Đố vui Ngẫu nhiên/Tự chọn_ hoặc _Học luyện 4 bộ lọc + Bộ câu hỏi + Tên người chơi 2_)<br>3. Footer trạng thái server + nút CTA 3D vàng mật ong. | Khi nâng cấp UX chọn trải nghiệm, thêm bộ lọc mới, hoặc tinh chỉnh bảng màu của từng vùng.                         |
 | `lobby/quiz-invite-ticket.tsx`                                 | **Thẻ vé mời 6 ô mã (`A B C 2 3 4`)** — 6 ô hiển thị 3D đồng bộ với 1 `<input id="room-code">` phủ trong suốt (hỗ trợ gõ, dán `Ctrl+V`, `Backspace` mượt).                                                                                                            | Khi đổi style vé mời, đổi độ dài mã phòng hoặc bổ sung nút dán nhanh mã mời.                                       |
 | `lobby/quiz-lobby-setup.module.css`                            | **Stylesheet tập trung** cho layout 2 cột (`workspaceGrid`), các thẻ kính mờ, nút khối 3D và responsive breakpoints (`1080px`, `820px`, `560px`).                                                                                                                     | Khi tinh chỉnh spacing, màu sắc, đổ bóng hoặc breakpoint mobile/tablet.                                            |
+
+### Màn hình vào sân chơi khi chưa có phiên (`apps/ui-lab/src/features/quiz/entry/`)
+
+Khi người chơi chưa đăng nhập / chưa tạo guest và mở `/play` (hoặc `/play/[code]`), `QuizClient` hiển thị màn hình **Vũ trụ Tri thức** tối giản căn giữa tách riêng trong thư mục `entry/`:
+
+| File                                            | Vai trò                                                                                                                                                                | Khi nào cần sửa                                                                                 |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `entry/cosmic-entry.config.ts`                  | **Cấu hình khai báo** — đường dẫn ảnh nền `COSMIC_ENTRY_BACKGROUND_SRC`, danh sách sao lấp lánh (`COSMIC_TWINKLE_STARS`) và sao băng (`COSMIC_SHOOTING_STARS`).        | Khi muốn thay ảnh nền khác hoặc chỉnh mật độ/nhịp độ sao lấp lánh và sao băng mà không sửa JSX. |
+| `entry/cosmic-sky-backdrop.tsx` & `.module.css` | **Lớp nền ảnh + hoạt ảnh sao/sao băng** (`aria-hidden="true"`, GPU `opacity`/`transform`, hỗ trợ `prefers-reduced-motion`).                                            | Khi muốn đổi lớp hiệu ứng nền hoặc thay sang Canvas/3D mà giữ nguyên form.                      |
+| `entry/cosmic-brand-lockup.tsx`                 | **Cụm logo trung tâm** — chữ `DuoQuest` 3D ánh vàng hổ phách kèm vòng quỹ đạo sao đặt trên tiêu đề `<h1>Quiz Battle</h1>`.                                             | Khi nâng cấp nhận diện thương hiệu hoặc tái sử dụng logo ở màn khác.                            |
+| `entry/quiz-guest-entry.tsx` & `.module.css`    | **Form nhập tên tối giản** — 1 ô nhập dài (`#nickname`, giữ `<label className="sr-only">Biệt danh</label>`) và 3 nút (`Vào sân chơi →`, `Đăng nhập`, `Tạo tài khoản`). | Khi chỉnh bố cục nút hành động, trạng thái mời phòng hoặc responsive mobile.                    |
+| `entry/index.ts`                                | Barrel export công khai cho `QuizClient`.                                                                                                                              | Khi mở rộng export công khai của module `entry/`.                                               |
 
 ## Hợp đồng bất biến (Không được phá khi chỉnh sửa)
 
@@ -51,5 +63,5 @@ Toàn bộ giao diện Sảnh chờ được tách gọn thành 1 orchestrator v
 
 ## Kiểm chứng và giới hạn
 
-- **Ngày cập nhật:** 2026-11-26.
-- **Trạng thái kiểm chứng:** Đã kiểm chứng `typecheck`, `eslint`, unit test i18n và production build `apps/ui-lab` trong phiên triển khai; chưa chuyển sang `apps/web` và chưa chạy Playwright E2E `pnpm test:ui-lab` trong phiên này.
+- **Ngày cập nhật:** 2026-11-29.
+- **Trạng thái kiểm chứng:** Đã tích hợp đầy đủ `entry/` và `lobby/` sang `apps/web`, kiểm chứng `pnpm typecheck`, `pnpm lint`, `pnpm test` (`vitest`), `prettier` và kiểm tra trực quan trên trình duyệt. Nghiệm thu 2 thiết bị LAN thật tiếp tục thực hiện thủ công theo `README.md`.

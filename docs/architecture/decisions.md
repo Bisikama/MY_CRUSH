@@ -3,7 +3,7 @@
 > **Mục đích:** Nguồn chính cho các quyết định LOCKED, PROPOSAL và OPEN.
 > **Đối tượng:** Chủ dự án, lập trình viên và agent.
 > **Trạng thái:** `current`.
-> **Cập nhật:** 2026-11-13.
+> **Cập nhật:** 2026-11-29.
 > **Liên quan:** [Mục lục](../README.md), [Nguồn tham khảo](../../AGENTS.md).
 
 ## LOCKED theo Blueprint V1.0
@@ -57,3 +57,4 @@ Các lựa chọn PROPOSAL được ghi nhận để tránh agent tự xem là q
 - UI Lab là workspace phát triển độc lập trên loopback cổng 3100. Mốc sao chép giao diện là web tại commit `b1cf1dd`. Workspace sở hữu bản sao màn hình, CSS và tài nguyên để chỉnh giao diện độc lập. Build và dev mặc định của web chính dùng các entry point hiện có.
 - UI Lab dùng các public view types hiện có. Lớp mô phỏng chạy QuizEngine với câu hỏi mẫu trong tab rồi cấp snapshot theo góc nhìn đang chọn. Các màn shop, nhập đề, profile và tài khoản dùng dữ liệu giả trong bộ nhớ. Reload đặt lại dữ liệu. LAN trong UI Lab mô phỏng hai góc nhìn của cùng một trận trong một tab.
 - Thử animation và 3D qua props, snapshot hoặc sự kiện UI; tải riêng cảnh 3D và giữ phương án 2D, hỗ trợ giảm chuyển động khi triển khai. Sau khi chủ dự án duyệt, chuyển phần hiển thị, CSS và tài nguyên đã chọn sang web chính trong thay đổi riêng. Web chính tiếp tục nhận trạng thái có thẩm quyền từ server qua PlatformProvider và cần kiểm tra hồi quy, gồm LAN hai thiết bị nếu thiết kế chạm luồng LAN. [Lệnh chạy UI Lab](../../README.md#thử-giao-diện-trong-ui-lab).
+- Đợt chuyển giao UI Lab sang `apps/web` (2026-11-29, theo yêu cầu chủ dự án): đã tích hợp sang `apps/web` hệ thống `i18n` `vi`/`en` lưu `localStorage` (mặc định `vi`), floating frosted `SiteHeader`, Trang chủ `/` `MeadowFarmScene` cuộn toàn cảnh, màn vào sân chơi `/play` Vũ trụ Tri thức (`features/quiz/entry/`), Sảnh chờ `/play` Variant 2B (`features/quiz/lobby/`), Cửa hàng `/shop` bầu trời sao (`features/shop/`) và bộ Loading Skeletons/Phase code-splitting; loại bỏ `mock/`, `LabControls`, `previewSkeleton` và giữ nguyên kết nối API/Socket.IO, `matchesCasualQuestion`, `refreshProfile` (`Thử lại Coins`) và hợp đồng E2E web chính.

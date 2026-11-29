@@ -25,7 +25,9 @@
 | Kiến trúc        | [Dữ liệu](architecture/data-model.md)                                   | Mô hình dữ liệu, persistence và transaction.                                              |
 | Kiến trúc        | [Quyết định](architecture/decisions.md)                                 | Nguồn chính của LOCKED / PROPOSAL / OPEN.                                                 |
 | Kiến trúc        | [Contracts](architecture/contracts.md)                                  | REST, Socket.IO và dữ liệu giao tiếp.                                                     |
+| Kiến trúc        | [Render & Cảnh 3D](architecture/rendering-and-3d-scenes.md)             | Tách chunk theo phase, Smart Preload, Skeleton Page và khuôn mẫu Scene3DHost cho cảnh 3D. |
 | Tính năng        | [Quiz](features/quiz.md)                                                | Luật Quiz theo mode.                                                                      |
+| Tính năng        | [Giao diện Trang chủ Hub](features/home-hub-ui.md)                      | Kiến trúc module Game Hub (`/`) và cảnh nền hoạt hình `MeadowFarmScene` trong UI Lab.     |
 | Tính năng        | [Giao diện Sảnh chờ Quiz](features/quiz-lobby-ui.md)                    | Kiến trúc module Variant 2B, animation bầu trời và hướng dẫn bảo trì Sảnh chờ Quiz.       |
 | Tính năng        | [Room, realtime, LAN](features/rooms-realtime-lan.md)                   | Lifecycle phòng, phân quyền slot, reconnect và LAN.                                       |
 | Tính năng        | [Kinh tế, vật phẩm](features/economy-items.md)                          | Game Score, Coins, XP, shop và item.                                                      |
