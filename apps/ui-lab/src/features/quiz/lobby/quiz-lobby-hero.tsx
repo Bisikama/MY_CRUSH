@@ -11,7 +11,7 @@ interface QuizLobbyHeroProps {
 
 function LavenderBunnyMascot() {
   return (
-    <svg viewBox="0 0 80 80" width="66" height="66" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 80 80" width="92" height="92" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="bunnyBodyGrad" cx="38%" cy="32%" r="68%">
           <stop offset="0%" stopColor="#F1D9FF" />
@@ -62,7 +62,7 @@ function LavenderBunnyMascot() {
 
 function BlueBirdMascot() {
   return (
-    <svg viewBox="0 0 80 80" width="66" height="66" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 80 80" width="92" height="92" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="birdBodyGrad" cx="35%" cy="30%" r="70%">
           <stop offset="0%" stopColor="#B8EAFF" />

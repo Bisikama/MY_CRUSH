@@ -11,9 +11,11 @@ export const viQuiz = {
     cardDescWithCode: 'Tạo hồ sơ khách để tiếp tục vào phòng mời {code}.',
     cardDescDefault: 'Tạo hồ sơ khách trên máy này để chơi Solo, Duel, Co-op và lưu kết quả.',
     nicknameLabel: 'Biệt danh',
-    nicknamePlaceholder: 'Ví dụ: Mèo ham học',
+    nicknamePlaceholder: 'Nhập tên của bạn...',
     creating: 'Đang tạo…',
     enterButton: 'Vào sân chơi →',
+    registerButton: 'Tạo tài khoản',
+    inviteBadge: 'Vào phòng mời {code}',
     guestFootNote:
       'Hồ sơ khách gắn với trình duyệt hiện tại. Trên localhost, bạn có thể tạo tài khoản để giữ tiến trình; không hỗ trợ khôi phục khách nếu đã xóa cookie.',
   },

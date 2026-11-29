@@ -739,3 +739,100 @@ for (const viewport of [
     await expect(page.getByLabel('Cảnh thử')).toBeVisible();
   });
 }
+
+test('allows scrolling down to reveal the full 16:9 farm scene on wide viewports', async ({
+  page,
+}) => {
+  const viewport = { width: 1366, height: 620 };
+  await page.setViewportSize(viewport);
+  await page.goto('/');
+
+  await page.getByRole('button', { name: 'Ngắm toàn cảnh' }).click();
+  await expect(page.getByRole('button', { name: 'Hiện danh sách game' })).toBeVisible();
+  await expect(page.getByRole('contentinfo')).toBeHidden();
+
+  const metrics = await page.evaluate(() => {
+    const svg = document.querySelector('svg[viewBox="0 0 1600 900"]');
+    if (!svg) throw new Error('Farm scene SVG not found');
+    const rect = svg.getBoundingClientRect();
+    return {
+      clientWidth: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      scrollHeight: document.documentElement.scrollHeight,
+      svgTop: rect.top,
+      svgHeight: rect.height,
+      svgBottom: rect.bottom,
+    };
+  });
+
+  expect(metrics.scrollWidth).toBeLessThanOrEqual(viewport.width);
+  const expectedSceneHeight = (metrics.clientWidth * 9) / 16;
+  expect(metrics.svgHeight).toBeCloseTo(expectedSceneHeight, 0);
+  expect(metrics.svgTop).toBeCloseTo(0, 0);
+  expect(metrics.svgBottom).toBeGreaterThan(viewport.height);
+  expect(metrics.scrollHeight).toBeGreaterThanOrEqual(Math.floor(expectedSceneHeight));
+
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+
+  const atDocumentBottom = await page.evaluate(() => {
+    const svg = document.querySelector('svg[viewBox="0 0 1600 900"]');
+    if (!svg) throw new Error('Missing farm scene SVG');
+    const svgRect = svg.getBoundingClientRect();
+    return {
+      scrollY: window.scrollY,
+      svgBottom: svgRect.bottom,
+    };
+  });
+
+  expect(atDocumentBottom.scrollY).toBeGreaterThanOrEqual(
+    Math.floor(expectedSceneHeight - viewport.height),
+  );
+  expect(atDocumentBottom.svgBottom).toBeLessThanOrEqual(viewport.height + 2);
+  expect(atDocumentBottom.svgBottom).toBeGreaterThanOrEqual(viewport.height - 2);
+
+  await page.getByRole('button', { name: 'Hiện danh sách game' }).click();
+  await expect(page.getByRole('contentinfo')).toBeVisible();
+
+  await page.goto('/scenes/meadow-farm');
+  const standalone = await page.evaluate(() => {
+    const svg = document.querySelector('svg[viewBox="0 0 1600 900"]')!;
+    const rect = svg.getBoundingClientRect();
+    return {
+      clientWidth: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      svgHeight: rect.height,
+    };
+  });
+  expect(standalone.scrollWidth).toBeLessThanOrEqual(viewport.width);
+  expect(standalone.svgHeight).toBeCloseTo((standalone.clientWidth * 9) / 16, 0);
+});
+
+test('renders minimalist cosmic guest entry on /play and enters lobby cleanly', async ({
+  page,
+}) => {
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/play');
+    await expect(page.getByRole('heading', { name: 'Quiz Battle', exact: true })).toBeVisible();
+    await expect(page.getByLabel('Biệt danh')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Vào sân chơi →' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Đăng nhập', exact: true }).last()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Tạo tài khoản', exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      viewport.width,
+    );
+    if (viewport.width >= 1280) {
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+        viewport.height,
+      );
+    }
+  }
+
+  await page.setViewportSize({ width: 1366, height: 680 });
+  await page.getByLabel('Biệt danh').fill('Phi Hành Gia');
+  await page.getByRole('button', { name: 'Vào sân chơi →' }).click();
+  await expect(page.getByRole('heading', { name: 'Sảnh Quiz Battle' })).toBeVisible();
+});

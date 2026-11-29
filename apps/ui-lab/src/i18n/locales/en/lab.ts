@@ -11,4 +11,9 @@ export const enLab: TranslationDictionary['lab'] = {
   reconnect: 'Reconnect',
   demoAccountLink: 'Default demo account',
   demoCodeNote: 'Verification code {code}. For local testing only.',
+  previewGroupAria: 'Skeleton and transition preview',
+  skeletonOn: 'Skeleton: On',
+  skeletonOff: 'Preview Skeleton',
+  triggerTransition: 'Test Transition',
+  transitionSampleLabel: 'Switching scene…',
 };

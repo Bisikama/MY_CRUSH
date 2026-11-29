@@ -704,7 +704,7 @@
 /* Purchase toast anchored to #site-header */
 .toast {
   position: fixed;
-  top: 84px;
+  top: 96px;
   right: 24px;
   z-index: 60;
   display: flex;

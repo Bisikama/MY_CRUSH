@@ -14,9 +14,11 @@ export const enQuiz: TranslationDictionary['quiz'] = {
     cardDescDefault:
       'Create a guest profile on this device to play Solo, Duel, Co-op and save results.',
     nicknameLabel: 'Nickname',
-    nicknamePlaceholder: 'e.g. Curious Cat',
+    nicknamePlaceholder: 'Enter your name...',
     creating: 'Creating…',
     enterButton: 'Enter playground →',
+    registerButton: 'Create account',
+    inviteBadge: 'Joining room {code}',
     guestFootNote:
       'Guest profiles are tied to this browser. On localhost, you can create an account to keep progress; guest recovery after clearing cookies is not supported.',
   },

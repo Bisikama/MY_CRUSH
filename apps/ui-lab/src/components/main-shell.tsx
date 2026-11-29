@@ -13,15 +13,16 @@ export function MainShell({ children, fonts }: { children: ReactNode; fonts: str
   const pathname = usePathname();
   const { matchFocused } = usePlatform();
   const theme = useActiveQuizTheme();
+  const isScenicHome = pathname === '/';
   const isWideRoute =
-    pathname === '/' || pathname === '/shop' || pathname === '/packs' || pathname === '/profile';
+    isScenicHome || pathname === '/shop' || pathname === '/packs' || pathname === '/profile';
   const shellStyle = matchFocused
     ? ({ '--quiz-shell-bg': theme.visuals.shellBgColor } as CSSProperties)
     : undefined;
 
   return (
     <div
-      className={`${matchFocused ? styles.focused : 'lavender-shell-bg'} ${fonts}`}
+      className={`${styles.shell ?? ''} ${matchFocused ? styles.focused : 'lavender-shell-bg'} ${isScenicHome && !matchFocused ? (styles.scenicHomeShell ?? '') : ''} ${fonts}`}
       style={shellStyle}
     >
       {!matchFocused && <SiteHeader />}
@@ -30,10 +31,14 @@ export function MainShell({ children, fonts }: { children: ReactNode; fonts: str
           matchFocused ? styles.match : isWideRoute ? 'app-shell app-shell-wide' : 'app-shell'
         }
       >
-        {!matchFocused && <ActiveRoomBanner />}
+        {!matchFocused && (
+          <div className={styles.bannerLayer}>
+            <ActiveRoomBanner />
+          </div>
+        )}
         <main>{children}</main>
         {!matchFocused && (
-          <footer>
+          <footer className={isScenicHome ? styles.scenicFooter : undefined}>
             DuoQuest <span>Học một chút. Chơi một trận. Kết nối nhiều hơn.</span>
             <span>DUOQUEST HUB · V1</span>
           </footer>

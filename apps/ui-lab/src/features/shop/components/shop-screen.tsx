@@ -1,17 +1,25 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useCallback, useRef, type MouseEvent } from 'react';
+import { useLoadingPreviewStore } from '../../../components/loading/loading-preview.store';
+import { ShopSkeleton } from '../../../components/loading/page-skeletons';
 import { useI18n } from '../../../i18n';
 import { useShopController } from '../hooks/use-shop-controller';
 import { getShopItemStock, isShopItemEquipped } from '../shop-filter.utils';
 import type { ShopItem } from '../shop.types';
-import { ShopSkyCanvas, type ShopSkyCanvasHandle } from '../sky/shop-sky-canvas';
+import type { ShopSkyCanvasHandle } from '../sky/shop-sky-canvas';
 import { ShopCloudTitle } from './shop-cloud-title';
 import { ShopFilterBar } from './shop-filter-bar';
 import { ShopItemCard } from './shop-item-card';
 import { ShopPurchaseToast } from './shop-purchase-toast';
 import { ShopUpcomingCard } from './shop-upcoming-card';
 import styles from './shop.module.css';
+
+const ShopSkyCanvas = dynamic(
+  () => import('../sky/shop-sky-canvas').then((mod) => mod.ShopSkyCanvas),
+  { ssr: false },
+);
 
 const SPARKLE_COLORS = ['#FFE066', '#FFFFFF', '#D9B8FF', '#7EE8BA', '#FFB5C8'] as const;
 
@@ -35,6 +43,7 @@ function spawnClickSparkles(x: number, y: number, enabled: boolean) {
 
 export function ShopScreen() {
   const { t } = useI18n();
+  const previewSkeleton = useLoadingPreviewStore((state) => state.previewSkeleton);
   const skyRef = useRef<ShopSkyCanvasHandle | null>(null);
   const {
     identity,
@@ -43,6 +52,7 @@ export function ShopScreen() {
     balance,
     message,
     purchaseToast,
+    loading,
     busy,
     category,
     search,
@@ -86,6 +96,10 @@ export function ShopScreen() {
 
   const canBuySkill = identity?.kind === 'account';
   const showCosmeticSection = sections.cosmetics.length > 0 || sections.upcoming.length > 0;
+
+  if (loading || previewSkeleton) {
+    return <ShopSkeleton />;
+  }
 
   return (
     <div className={`${styles.shopRoot} ${motionEnabled ? '' : styles.motionPaused}`}>

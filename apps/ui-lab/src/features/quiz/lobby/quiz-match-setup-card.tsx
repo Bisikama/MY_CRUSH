@@ -51,7 +51,7 @@ interface QuizMatchSetupCardProps {
 
 function CasualStarIcon() {
   return (
-    <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 32 32" width="38" height="38" fill="none" aria-hidden="true">
       <path
         d="M16 3L19.6 11.1L28.5 12L21.8 17.9L23.8 26.7L16 22.1L8.2 26.7L10.2 17.9L3.5 12L12.4 11.1L16 3Z"
         fill="#FFF4B8"
@@ -65,7 +65,7 @@ function CasualStarIcon() {
 
 function StudyCapIcon() {
   return (
-    <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 32 32" width="40" height="40" fill="none" aria-hidden="true">
       <path d="M16 6L3 12.5L16 19L29 12.5L16 6Z" fill="#FFFFFF" />
       <path
         d="M8 16.5V22.5C8 24.5 11.6 26.2 16 26.2C20.4 26.2 24 24.5 24 22.5V16.5"
@@ -80,7 +80,7 @@ function StudyCapIcon() {
 
 function LanDevicesIcon() {
   return (
-    <svg viewBox="0 0 36 30" width="34" height="28" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 36 30" width="42" height="35" fill="none" aria-hidden="true">
       <rect
         x="3"
         y="6"
@@ -109,7 +109,7 @@ function LanDevicesIcon() {
 
 function SharedScreenIcon() {
   return (
-    <svg viewBox="0 0 34 28" width="30" height="26" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 34 28" width="38" height="32" fill="none" aria-hidden="true">
       <rect
         x="2"
         y="3"

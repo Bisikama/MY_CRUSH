@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { LanguageSwitcher } from '../../../components/language-switcher';
+import { useLoadingPreviewStore } from '../../../components/loading/loading-preview.store';
+import { ProfileSkeleton } from '../../../components/loading/page-skeletons';
 import { useI18n } from '../../../i18n';
 import { api, loadIdentity, onAuthChanged, type GameIdentity } from '../../../lib/client';
 import { usePlatform } from '../../../providers/platform-provider';
@@ -90,6 +92,7 @@ function ModeIcon({ tone }: { tone: 'solo' | 'duel' | 'coop' }) {
 
 export default function ProfilePage() {
   const { locale, t, formatNumber } = useI18n();
+  const previewSkeleton = useLoadingPreviewStore((state) => state.previewSkeleton);
   const { hydrated, localHost } = usePlatform();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [history, setHistory] = useState<HistoryRow[]>([]);
@@ -132,14 +135,16 @@ export default function ProfilePage() {
     };
   }, []);
 
+  if (statusKind === 'loading' || previewSkeleton) {
+    return <ProfileSkeleton />;
+  }
+
   const message =
-    statusKind === 'loading'
-      ? t('profile.loadingProfile')
-      : statusKind === 'empty'
-        ? t('profile.emptyIdentityMessage')
-        : statusKind === 'error'
-          ? errorDetail || t('profile.loadFailed')
-          : '';
+    statusKind === 'empty'
+      ? t('profile.emptyIdentityMessage')
+      : statusKind === 'error'
+        ? errorDetail || t('profile.loadFailed')
+        : '';
 
   const languageSection = (
     <section className="profile-section-card" aria-labelledby="profile-language-heading">

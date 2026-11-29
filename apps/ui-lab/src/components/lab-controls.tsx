@@ -6,11 +6,15 @@ import { useI18n } from '../i18n';
 import { demoCode, demoEmail, demoPassword } from '../mock/data';
 import { labScenes, type LabScene } from '../mock/match';
 import { usePlatform } from '../providers/platform-provider';
+import { useLoadingPreviewStore } from './loading/loading-preview.store';
 import styles from './lab-controls.module.css';
 
 export function LabControls() {
   const { t } = useI18n();
   const [scene, setScene] = useState<LabScene>('lobby');
+  const previewSkeleton = useLoadingPreviewStore((state) => state.previewSkeleton);
+  const togglePreviewSkeleton = useLoadingPreviewStore((state) => state.togglePreviewSkeleton);
+  const triggerTransition = useLoadingPreviewStore((state) => state.triggerTransition);
   const {
     room,
     matchFocused,
@@ -67,6 +71,17 @@ export function LabControls() {
           </button>
           <button type="button" onClick={() => window.location.replace('/')}>
             {t('lab.reset')}
+          </button>
+        </div>
+        <div className={styles.row} role="group" aria-label={t('lab.previewGroupAria')}>
+          <button type="button" aria-pressed={previewSkeleton} onClick={togglePreviewSkeleton}>
+            {previewSkeleton ? t('lab.skeletonOn') : t('lab.skeletonOff')}
+          </button>
+          <button
+            type="button"
+            onClick={() => triggerTransition(t('lab.transitionSampleLabel'))}
+          >
+            {t('lab.triggerTransition')}
           </button>
         </div>
         {canSwitch && (

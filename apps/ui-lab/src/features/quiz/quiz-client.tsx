@@ -1,9 +1,10 @@
 'use client';
 
-import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button, Card } from '../../ui';
+import { QuizGuestEntry } from './entry';
 import {
   matchesQuestion,
   type QuizSelection,
@@ -15,18 +16,27 @@ import {
   type PackSummary,
   type QuizAction,
 } from '@duoquest/shared-types';
+import { useLoadingPreviewStore } from '../../components/loading/loading-preview.store';
+import { QuizArenaSkeleton, QuizLobbySkeleton } from '../../components/loading/page-skeletons';
 import { useI18n } from '../../i18n';
 import { actionId, api, copyText } from '../../lib/client';
 import type { KnowledgeTypeFilter } from '../../lib/knowledge-type';
 import { usePlatform } from '../../providers/platform-provider';
 import { useRoomStore } from '../../stores/room.store';
-import { QuizSetup } from './quiz-setup';
-import { QuizStage } from './quiz-stage';
+
+const QuizSetup = dynamic(() => import('./quiz-setup').then((mod) => mod.QuizSetup), {
+  loading: () => <QuizLobbySkeleton />,
+});
+
+const QuizStage = dynamic(() => import('./quiz-stage').then((mod) => mod.QuizStage), {
+  loading: () => <QuizArenaSkeleton />,
+});
 
 const errorText = (error: unknown) => (error instanceof Error ? error.message : 'Có lỗi xảy ra');
 
 export function QuizClient({ code }: { code?: string }) {
   const { t } = useI18n();
+  const previewSkeleton = useLoadingPreviewStore((state) => state.previewSkeleton);
   const router = useRouter();
   const {
     hydrated,
@@ -227,12 +237,9 @@ export function QuizClient({ code }: { code?: string }) {
     });
   }
 
-  if (!hydrated)
-    return (
-      <div className="empty-state" role="status">
-        Đang chuẩn bị sân chơi…
-      </div>
-    );
+  if (!hydrated || previewSkeleton) {
+    return code ? <QuizArenaSkeleton /> : <QuizLobbySkeleton />;
+  }
 
   const combinedError = error || identityError;
   const notice = combinedError && (
@@ -243,66 +250,15 @@ export function QuizClient({ code }: { code?: string }) {
 
   if (!identity)
     return (
-      <div className="welcome-grid">
-        <div>
-          <p className="eyebrow">{t('quiz.welcome.eyebrow')}</p>
-          <h1>
-            {t('quiz.welcome.titleLine1')}
-            <br />
-            {t('quiz.welcome.titleLine2Prefix')}
-            <em>{t('quiz.welcome.titleLine2Em')}</em>
-          </h1>
-          <p className="lead">{t('quiz.welcome.lead')}</p>
-          <div className="intro-art" aria-hidden="true">
-            <span>?</span>
-            <i>✦</i>
-            <b>A</b>
-            <small>{t('quiz.welcome.artCaption')}</small>
-          </div>
-        </div>
-        <Card className="guest-card">
-          <span className="tag">{t('quiz.welcome.cardTag')}</span>
-          <h2>{t('quiz.welcome.cardTitle')}</h2>
-          <p>
-            {code
-              ? t('quiz.welcome.cardDescWithCode', { code })
-              : t('quiz.welcome.cardDescDefault')}
-          </p>
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              void createIdentity();
-            }}
-          >
-            <label htmlFor="nickname">{t('quiz.welcome.nicknameLabel')}</label>
-            <input
-              id="nickname"
-              value={nickname}
-              onChange={(event) => setNickname(event.target.value)}
-              minLength={2}
-              maxLength={30}
-              required
-              placeholder={t('quiz.welcome.nicknamePlaceholder')}
-            />
-            <Button disabled={busy} type="submit">
-              {busy ? t('quiz.welcome.creating') : t('quiz.welcome.enterButton')}
-            </Button>
-          </form>
-          {notice}
-          {localHost && (
-            <div className="guest-auth-links">
-              <Link href="/register" className="guest-auth-primary-link">
-                {t('nav.upgradeAccount')}
-              </Link>
-              <span>·</span>
-              <Link href="/login" className="guest-auth-secondary-link">
-                {t('nav.login')}
-              </Link>
-            </div>
-          )}
-          <p className="small muted">{t('quiz.welcome.guestFootNote')}</p>
-        </Card>
-      </div>
+      <QuizGuestEntry
+        code={code}
+        nickname={nickname}
+        onNicknameChange={setNickname}
+        onSubmit={() => void createIdentity()}
+        busy={busy}
+        localHost={localHost}
+        errorMessage={combinedError}
+      />
     );
 
   if (!code)

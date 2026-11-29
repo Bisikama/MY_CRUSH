@@ -9,4 +9,9 @@ export const viLab = {
   reconnect: 'Kết nối lại',
   demoAccountLink: 'Tài khoản mẫu mặc định',
   demoCodeNote: 'Mã xác minh {code}. Chỉ dùng thông tin thử.',
+  previewGroupAria: 'Xem thử Skeleton và chuyển cảnh',
+  skeletonOn: 'Skeleton: Đang bật',
+  skeletonOff: 'Xem Skeleton',
+  triggerTransition: 'Thử chuyển cảnh',
+  transitionSampleLabel: 'Đang chuyển cảnh…',
 } as const;

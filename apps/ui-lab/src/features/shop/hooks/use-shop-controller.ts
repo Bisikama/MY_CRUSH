@@ -20,6 +20,7 @@ export function useShopController() {
   const [balance, setBalance] = useState(0);
   const [message, setMessage] = useState('');
   const [purchaseToast, setPurchaseToast] = useState<ShopPurchaseToastState | null>(null);
+  const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
 
   const [category, setCategory] = useState<ShopCategoryFilter>('all');
@@ -49,9 +50,19 @@ export function useShopController() {
   }, [t]);
 
   useEffect(() => {
-    void refresh().catch((error: unknown) =>
-      setMessage(error instanceof Error ? error.message : t('shop.messages.loadFailed')),
-    );
+    let active = true;
+    void refresh()
+      .catch((error: unknown) => {
+        if (active) {
+          setMessage(error instanceof Error ? error.message : t('shop.messages.loadFailed'));
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [refresh, t]);
 
   useEffect(() => {
@@ -123,6 +134,7 @@ export function useShopController() {
     balance,
     message,
     purchaseToast,
+    loading,
     busy,
     category,
     search,
