@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button, Card } from '@duoquest/ui';
@@ -15,16 +15,26 @@ import {
   type PackSummary,
   type QuizAction,
 } from '@duoquest/shared-types';
+import { QuizArenaSkeleton, QuizLobbySkeleton } from '../../components/loading/page-skeletons';
+import { useI18n } from '../../i18n';
 import { actionId, api, copyText } from '../../lib/client';
 import type { KnowledgeTypeFilter } from '../../lib/knowledge-type';
 import { usePlatform } from '../../providers/platform-provider';
 import { useRoomStore } from '../../stores/room.store';
-import { QuizSetup } from './quiz-setup';
-import { QuizStage } from './quiz-stage';
+import { QuizGuestEntry } from './entry';
+
+const QuizSetup = dynamic(() => import('./quiz-setup').then((mod) => mod.QuizSetup), {
+  loading: () => <QuizLobbySkeleton />,
+});
+
+const QuizStage = dynamic(() => import('./quiz-stage').then((mod) => mod.QuizStage), {
+  loading: () => <QuizArenaSkeleton />,
+});
 
 const errorText = (error: unknown) => (error instanceof Error ? error.message : 'Có lỗi xảy ra');
 
 export function QuizClient({ code }: { code?: string }) {
+  const { t } = useI18n();
   const router = useRouter();
   const {
     hydrated,
@@ -224,12 +234,9 @@ export function QuizClient({ code }: { code?: string }) {
     });
   }
 
-  if (!hydrated)
-    return (
-      <div className="empty-state" role="status">
-        Đang chuẩn bị sân chơi…
-      </div>
-    );
+  if (!hydrated) {
+    return code ? <QuizArenaSkeleton /> : <QuizLobbySkeleton />;
+  }
 
   const combinedError = error || identityError;
   const notice = combinedError && (
@@ -240,70 +247,15 @@ export function QuizClient({ code }: { code?: string }) {
 
   if (!identity)
     return (
-      <div className="welcome-grid">
-        <div>
-          <p className="eyebrow">HỌC • CHƠI • KẾT NỐI</p>
-          <h1>
-            Một câu đố nhỏ
-            <br />
-            cho <em>hai người.</em>
-          </h1>
-          <p className="lead">
-            Một bộ câu hỏi. Nhiều cách khám phá. Chọn tên của bạn để bắt đầu một vòng Quiz Battle.
-          </p>
-          <div className="intro-art" aria-hidden="true">
-            <span>?</span>
-            <i>✦</i>
-            <b>A</b>
-            <small>+ kiến thức mới</small>
-          </div>
-        </div>
-        <Card className="guest-card">
-          <span className="tag">CHÀO NGƯỜI CHƠI MỚI</span>
-          <h2>Bạn muốn được gọi là gì?</h2>
-          <p>
-            {code
-              ? `Tạo hồ sơ khách để tiếp tục vào phòng mời ${code}.`
-              : 'Tạo hồ sơ khách trên máy này để chơi Solo, Duel, Co-op và lưu kết quả.'}
-          </p>
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              void createIdentity();
-            }}
-          >
-            <label htmlFor="nickname">Biệt danh</label>
-            <input
-              id="nickname"
-              value={nickname}
-              onChange={(event) => setNickname(event.target.value)}
-              minLength={2}
-              maxLength={30}
-              required
-              placeholder="Ví dụ: Mèo ham học"
-            />
-            <Button disabled={busy} type="submit">
-              {busy ? 'Đang tạo…' : 'Vào sân chơi →'}
-            </Button>
-          </form>
-          {notice}
-          {localHost && (
-            <div className="guest-auth-links">
-              <Link href="/register" className="guest-auth-primary-link">
-                Tạo tài khoản để giữ tiến trình
-              </Link>
-              <span>·</span>
-              <Link href="/login" className="guest-auth-secondary-link">
-                Đăng nhập
-              </Link>
-            </div>
-          )}
-          <p className="small muted">
-            Hồ sơ khách gắn với trình duyệt hiện tại. Trên localhost, bạn có thể tạo tài khoản để
-            giữ tiến trình; không hỗ trợ khôi phục khách nếu đã xóa cookie.
-          </p>
-        </Card>
-      </div>
+      <QuizGuestEntry
+        code={code}
+        nickname={nickname}
+        onNicknameChange={setNickname}
+        onSubmit={() => void createIdentity()}
+        busy={busy}
+        localHost={localHost}
+        errorMessage={combinedError}
+      />
     );
 
   if (!code)
@@ -358,23 +310,23 @@ export function QuizClient({ code }: { code?: string }) {
   if (!activeRoom)
     return (
       <Card className="narrow">
-        <p className="eyebrow">PHÒNG {code}</p>
-        <h1>Hẹn bạn ở đây.</h1>
-        <p>Đồng bộ phòng đã tham gia hoặc nhận chỗ trong phòng qua mã mời.</p>
+        <p className="eyebrow">{t('quiz.roomEntry.eyebrow', { code })}</p>
+        <h1>{t('quiz.roomEntry.title')}</h1>
+        <p>{t('quiz.roomEntry.desc')}</p>
         {notice}
         <div className="actions">
           <Button disabled={busy || !connected} onClick={() => void handleJoinRoom()}>
-            Tham gia phòng
+            {t('quiz.roomEntry.joinButton')}
           </Button>
           <Button
             variant="outline"
             disabled={busy || !connected}
             onClick={() => void handleRoomCommand('room:sync')}
           >
-            Đồng bộ lại
+            {t('quiz.roomEntry.syncButton')}
           </Button>
           <Button variant="ghost" onClick={clearLocalRoomAndGoPlay}>
-            Về sân chơi
+            {t('quiz.roomEntry.backToPlay')}
           </Button>
         </div>
       </Card>

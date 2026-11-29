@@ -1,0 +1,172 @@
+/* ============================================================================
+ * Cosmic Sky Backdrop — Quiz Battle Entry Screen
+ * Full-bleed cartoon Cosmic Universe of Knowledge artwork layered with ONLY:
+ * 1) GPU-composited twinkling stars (opacity + scale)
+ * 2) Staggered diagonal shooting stars (translate3d + opacity)
+ * ============================================================================ */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, #1d1a4b 0%, #100e30 58%, #09081f 100%);
+  user-select: none;
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.centerVignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 46% 42% at 50% 49%,
+      rgba(13, 12, 42, 0.42) 0%,
+      rgba(13, 12, 42, 0) 100%
+    ),
+    linear-gradient(180deg, rgba(10, 9, 32, 0.34) 0%, rgba(10, 9, 32, 0) 18%);
+}
+
+/* ---------- Twinkling Starfield ---------- */
+.starLayer,
+.meteorLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.twinkleSparkle {
+  position: absolute;
+  transform-origin: center;
+  filter: drop-shadow(0 0 6px currentColor);
+  will-change: transform, opacity;
+  animation: starSparkleTwinkle var(--star-duration, 4s) ease-in-out var(--star-delay, 0s) infinite;
+}
+
+.twinkleDot {
+  position: absolute;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  will-change: transform, opacity;
+  animation: starDotTwinkle var(--star-duration, 3.6s) ease-in-out var(--star-delay, 0s) infinite;
+}
+
+/* ---------- Shooting Stars ---------- */
+.meteorTrack {
+  position: absolute;
+  transform: rotate(var(--meteor-angle, 148deg));
+  transform-origin: left center;
+}
+
+.meteorBody {
+  display: block;
+  width: var(--meteor-length, 120px);
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    var(--meteor-color, #fff6c7) 74%,
+    #ffffff 100%
+  );
+  box-shadow: 0 0 10px var(--meteor-color, #fff6c7);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: meteorStreak var(--meteor-duration, 9s) cubic-bezier(0.22, 0.61, 0.36, 1)
+    var(--meteor-delay, 0s) infinite;
+}
+
+.meteorBody::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #ffffff;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 8px #ffffff,
+    0 0 14px var(--meteor-color, #fff6c7);
+}
+
+/* ---------- Motion Pause / Reduced Motion ---------- */
+.motionPaused *,
+.motionPaused *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkleSparkle,
+  .twinkleDot {
+    animation: none !important;
+    opacity: 0.72;
+  }
+
+  .meteorBody {
+    animation: none !important;
+    opacity: 0;
+  }
+}
+
+@keyframes starSparkleTwinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.62);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  70% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes starDotTwinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes meteorStreak {
+  0%,
+  82% {
+    opacity: 0;
+    transform: translate3d(-120px, 0, 0) scaleX(0.45);
+  }
+  86% {
+    opacity: 0.95;
+    transform: translate3d(40px, 0, 0) scaleX(1);
+  }
+  95% {
+    opacity: 0.85;
+    transform: translate3d(260px, 0, 0) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(340px, 0, 0) scaleX(0.6);
+  }
+}
