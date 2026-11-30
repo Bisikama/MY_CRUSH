@@ -884,26 +884,27 @@ test('opens 3D card deck auth modal on /play, fans/flips 3 registration steps, a
   await expect(dialog).toHaveAttribute('data-back-cards', '0');
 
   // 4. Complete full 3-card registration flow (including pulling back once from Step 2 -> Step 1).
+  const frontCard = dialog.locator('[data-enter-key]');
   await dialog.getByRole('tab', { name: 'Tạo tài khoản', exact: true }).click();
-  await expect(dialog.getByText('Lá bài 1 / 3 · Email')).toBeVisible();
+  await expect(frontCard.getByText('Lá bài 1 / 3 · Email')).toBeVisible();
   await dialog.getByLabel('Email', { exact: true }).fill('deck-player@example.test');
   await dialog.getByRole('button', { name: 'Gửi mã xác minh →' }).click();
 
-  await expect(dialog.getByText('Lá bài 2 / 3 · Xác minh')).toBeVisible();
+  await expect(frontCard.getByText('Lá bài 2 / 3 · Xác minh')).toBeVisible();
   await expect(dialog).toHaveAttribute('data-back-cards', '1');
 
   // Test pulling back previous card.
   await dialog.getByRole('button', { name: '← Rút lại lá trước' }).click();
-  await expect(dialog.getByText('Lá bài 1 / 3 · Email')).toBeVisible();
+  await expect(frontCard.getByText('Lá bài 1 / 3 · Email')).toBeVisible();
   await expect(dialog).toHaveAttribute('data-back-cards', '2');
 
   // Re-submit Step 1 -> Step 2 -> Step 3.
   await dialog.getByRole('button', { name: 'Gửi mã xác minh →' }).click();
-  await expect(dialog.getByText('Lá bài 2 / 3 · Xác minh')).toBeVisible();
+  await expect(frontCard.getByText('Lá bài 2 / 3 · Xác minh')).toBeVisible();
   await dialog.getByLabel('Mã xác minh 6 số').fill('123456');
   await dialog.getByRole('button', { name: 'Lật sang bước cuối →' }).click();
 
-  await expect(dialog.getByText('Lá bài 3 / 3 · Hoàn tất')).toBeVisible();
+  await expect(frontCard.getByText('Lá bài 3 / 3 · Hoàn tất')).toBeVisible();
   await expect(dialog).toHaveAttribute('data-back-cards', '0');
   await dialog.getByLabel('Nickname', { exact: true }).fill('Bài Thủ Demo');
   await dialog.getByLabel('Mật khẩu', { exact: true }).fill('DeckCard!123');
