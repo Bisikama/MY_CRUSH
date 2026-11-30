@@ -113,7 +113,7 @@ export function DeckCardStack({
         <div className={styles.backCardPip} />
       </div>
 
-      <div key={enterKey} className={`${styles.frontCard} ${frontMotionClass}`}>
+      <div className={`${styles.frontCard} ${frontMotionClass}`} data-enter-key={enterKey}>
         <div className={styles.cardInner}>{children}</div>
       </div>
 
