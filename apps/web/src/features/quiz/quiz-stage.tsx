@@ -75,12 +75,13 @@ export function QuizStage({
   useEffect(() => {
     const prev = prevStageRef.current;
     prevStageRef.current = stageKind;
-    if (prev === 'LOBBY' && stageKind === 'ARENA') {
-      triggerTransition(t('nav.quizBattle'));
-    } else if (prev === 'ARENA' && stageKind === 'RESULT') {
-      triggerTransition(t('quiz.result.tag'));
+    if (
+      (prev === 'LOBBY' && stageKind === 'ARENA') ||
+      (prev === 'ARENA' && stageKind === 'RESULT')
+    ) {
+      triggerTransition();
     }
-  }, [stageKind, t, triggerTransition]);
+  }, [stageKind, triggerTransition]);
 
   // Smart Intent Preloading: warm the next phase chunk before the user transitions to it.
   useEffect(() => {

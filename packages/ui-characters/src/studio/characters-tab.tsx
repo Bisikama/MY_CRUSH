@@ -34,7 +34,11 @@ export function CharactersTab({ locale = 'vi' }: { locale?: StudioLocale }) {
 
   if (!selected) {
     return (
-      <div className={styles.cardGrid} role="list" aria-label={locale === 'vi' ? 'Danh sách nhân vật' : 'Character list'}>
+      <div
+        className={styles.cardGrid}
+        role="list"
+        aria-label={locale === 'vi' ? 'Danh sách nhân vật' : 'Character list'}
+      >
         {CHARACTER_CATALOG.map((character) => {
           const name = locale === 'vi' ? character.nameVi : character.nameEn;
           const summary = locale === 'vi' ? character.summaryVi : character.summaryEn;
@@ -149,9 +153,7 @@ export function CharactersTab({ locale = 'vi' }: { locale?: StudioLocale }) {
             </div>
 
             <div className={styles.controlGroup}>
-              <h3 className={styles.groupTitle}>
-                {locale === 'vi' ? 'Chuyển động' : 'Motion'}
-              </h3>
+              <h3 className={styles.groupTitle}>{locale === 'vi' ? 'Chuyển động' : 'Motion'}</h3>
               <button
                 type="button"
                 aria-pressed={motionEnabled}
