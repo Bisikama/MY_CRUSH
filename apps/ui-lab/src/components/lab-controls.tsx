@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { useI18n } from '../i18n';
+import { useAuthModalStore } from '../features/auth/deck-modal';
 import { demoCode, demoEmail, demoPassword } from '../mock/data';
 import { labScenes, type LabScene } from '../mock/match';
 import { usePlatform } from '../providers/platform-provider';
@@ -11,6 +11,7 @@ import styles from './lab-controls.module.css';
 
 export function LabControls() {
   const { t } = useI18n();
+  const openAuthModal = useAuthModalStore((state) => state.openModal);
   const [scene, setScene] = useState<LabScene>('lobby');
   const previewSkeleton = useLoadingPreviewStore((state) => state.previewSkeleton);
   const togglePreviewSkeleton = useLoadingPreviewStore((state) => state.togglePreviewSkeleton);
@@ -77,10 +78,7 @@ export function LabControls() {
           <button type="button" aria-pressed={previewSkeleton} onClick={togglePreviewSkeleton}>
             {previewSkeleton ? t('lab.skeletonOn') : t('lab.skeletonOff')}
           </button>
-          <button
-            type="button"
-            onClick={() => triggerTransition(t('lab.transitionSampleLabel'))}
-          >
+          <button type="button" onClick={() => triggerTransition(t('lab.transitionSampleLabel'))}>
             {t('lab.triggerTransition')}
           </button>
         </div>
@@ -110,7 +108,21 @@ export function LabControls() {
           </button>
         )}
         <p>
-          <Link href="/login">{t('lab.demoAccountLink')}</Link> {demoEmail} · {demoPassword}
+          <button
+            type="button"
+            style={{
+              border: 0,
+              background: 'transparent',
+              padding: 0,
+              minHeight: 'auto',
+              textDecoration: 'underline',
+              cursor: 'pointer',
+            }}
+            onClick={() => openAuthModal('login')}
+          >
+            {t('lab.demoAccountLink')}
+          </button>{' '}
+          {demoEmail} · {demoPassword}
           <br />
           {t('lab.demoCodeNote', { code: demoCode })}
         </p>

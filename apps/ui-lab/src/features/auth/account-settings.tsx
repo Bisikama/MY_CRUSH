@@ -2,12 +2,12 @@
 
 import { passwordRequirementsMessage } from '@duoquest/shared-types';
 import { validatePassword } from './auth-api';
-import Link from 'next/link';
 import { useState } from 'react';
 import { useI18n } from '../../i18n';
 import { Button } from '../../ui';
 import { api, authChanged, isLocalAccountHost, type GameIdentity } from '../../lib/client';
 import { usePlatform } from '../../providers/platform-provider';
+import { useAuthModalStore } from './deck-modal';
 
 export function AccountSettings({ identity }: { identity: GameIdentity }) {
   const { t } = useI18n();
@@ -241,7 +241,19 @@ export function AccountSettings({ identity }: { identity: GameIdentity }) {
             </button>
           </>
         ) : localHost ? (
-          <Link href="/register" className="profile-security-row">
+          <button
+            type="button"
+            className="profile-security-row"
+            onClick={() => {
+              if (currentRoom) {
+                setMessage(
+                  t('auth.accountSettings.leaveRoomBeforeLogout', { code: currentRoom.code }),
+                );
+                return;
+              }
+              useAuthModalStore.getState().openModal('register');
+            }}
+          >
             <span className="profile-security-row-main">
               <span className="profile-security-badge profile-security-badge--purple">
                 <svg
@@ -281,7 +293,7 @@ export function AccountSettings({ identity }: { identity: GameIdentity }) {
             >
               <path d="m9 18 6-6-6-6" />
             </svg>
-          </Link>
+          </button>
         ) : (
           <div className="profile-guest-lan-note">{t('auth.accountSettings.upgradeLanNote')}</div>
         )}

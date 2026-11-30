@@ -113,8 +113,18 @@ export function createEmailChallengeStore(
   }));
 }
 
-export function useEmailChallenge(purpose: ChallengePurpose, defaultNickname = '') {
+export interface UseEmailChallengeOptions {
+  /** Custom handler invoked after registration completes (replaces default `router.replace('/')`). */
+  onRegisterSuccess?: () => void;
+}
+
+export function useEmailChallenge(
+  purpose: ChallengePurpose,
+  defaultNickname = '',
+  options?: UseEmailChallengeOptions,
+) {
   const router = useRouter();
+  const onRegisterSuccess = options?.onRegisterSuccess;
   const storeRef = useRef<StoreApi<EmailChallengeStoreState> | null>(null);
   if (!storeRef.current) {
     storeRef.current = createEmailChallengeStore();
@@ -260,7 +270,11 @@ export function useEmailChallenge(purpose: ChallengePurpose, defaultNickname = '
         setPassword('');
         setConfirmation('');
         authChanged();
-        router.replace('/');
+        if (onRegisterSuccess) {
+          onRegisterSuccess();
+        } else {
+          router.replace('/');
+        }
       } else {
         await completePasswordReset({
           challengeId: active.challengeId,
@@ -273,7 +287,7 @@ export function useEmailChallenge(purpose: ChallengePurpose, defaultNickname = '
         store.getState().applyCompleted();
       }
     });
-  }, [confirmation, nickname, password, purpose, router, runAction, store]);
+  }, [confirmation, nickname, onRegisterSuccess, password, purpose, router, runAction, store]);
 
   return {
     step: state.step,

@@ -7,6 +7,7 @@ import { usePlatform } from '../providers/platform-provider';
 import { ActiveRoomBanner } from './active-room-banner';
 import { LeaveMatchDialog } from './leave-match-dialog';
 import { SiteHeader } from './site-header';
+import { AuthDeckModal } from '../features/auth/deck-modal';
 import styles from './main-shell.module.css';
 
 export function MainShell({ children, fonts }: { children: ReactNode; fonts: string }) {
@@ -45,6 +46,7 @@ export function MainShell({ children, fonts }: { children: ReactNode; fonts: str
         )}
       </div>
       <LeaveMatchDialog />
+      <AuthDeckModal />
     </div>
   );
 }

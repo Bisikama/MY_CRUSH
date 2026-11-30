@@ -1,13 +1,13 @@
 'use client';
 
-import Link from 'next/link';
 import type { FormEvent } from 'react';
 import { useI18n } from '../../../i18n';
 import { AuthField, PasswordField } from '../components/auth-field';
-import { AuthFeedback, AuthSubmitButton } from '../components/auth-ui';
 import { IdentitySwitchDialog } from '../components/identity-switch-dialog';
+import styles from './auth-deck-modal.module.css';
 
-export function LoginForm({
+export function DeckLoginView({
+  titleId,
   email,
   onEmailChange,
   password,
@@ -19,7 +19,10 @@ export function LoginForm({
   onSubmit,
   onConfirmSwitch,
   onCancelSwitch,
+  onForgotPassword,
+  onContinueGuest,
 }: {
+  titleId: string;
   email: string;
   onEmailChange: (value: string) => void;
   password: string;
@@ -31,28 +34,34 @@ export function LoginForm({
   onSubmit: () => void;
   onConfirmSwitch: () => void;
   onCancelSwitch: () => void;
+  onForgotPassword: () => void;
+  onContinueGuest: () => void;
 }) {
   const { t } = useI18n();
+
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     onSubmit();
   };
 
   return (
-    <div className="auth-screen-enter">
-      <div className="auth-header-block">
-        <div className="auth-kicker">
-          <span className="auth-kicker-dot" aria-hidden="true" />
-          <span>{t('auth.login.kicker')}</span>
-        </div>
-        <h1 className="auth-title">{t('auth.login.title')}</h1>
+    <div className={`${styles.viewCrossFade} ${styles.deckFieldScope}`}>
+      <div className={styles.headerBlock}>
+        <h2 id={titleId} className={styles.title}>
+          {t('auth.login.title')}
+        </h2>
+        <p className={styles.subtitle}>{t('auth.deck.loginSubtitle')}</p>
       </div>
 
-      <AuthFeedback variant="error">{error}</AuthFeedback>
+      {error && (
+        <div className={styles.errorBox} role="alert">
+          {error}
+        </div>
+      )}
 
-      <form className="auth-form" onSubmit={handleSubmit}>
+      <form className={styles.form} onSubmit={handleSubmit}>
         <AuthField
-          id="auth-email"
+          id="deck-login-email"
           label={t('auth.login.emailLabel')}
           type="email"
           autoComplete="email"
@@ -64,33 +73,40 @@ export function LoginForm({
         />
 
         <PasswordField
-          id="auth-password"
+          id="deck-login-password"
           label={t('auth.login.passwordLabel')}
           labelExtra={
-            <Link href="/forgot-password" className="auth-inline-link">
+            <button
+              type="button"
+              className={styles.inlineActionBtn}
+              disabled={submitting}
+              onClick={onForgotPassword}
+            >
               {t('auth.login.forgotLink')}
-            </Link>
+            </button>
           }
           autoComplete="current-password"
           maxLength={256}
-          placeholder="•••••••••••••••"
+          placeholder="••••••••••••"
           value={password}
           onChange={(event) => onPasswordChange(event.target.value)}
           required
         />
 
-        <AuthSubmitButton busy={submitting} busyLabel={t('auth.login.submitting')}>
-          {t('auth.login.submit')}
-        </AuthSubmitButton>
+        <button type="submit" disabled={submitting} className={styles.ctaBtn}>
+          {submitting ? t('auth.login.submitting') : t('auth.deck.loginCta')}
+        </button>
       </form>
 
-      <div className="auth-footer-links">
-        <Link href="/register" className="auth-secondary-link">
-          {guestNickname ? t('auth.login.createWithProgress') : t('auth.login.createAccount')}
-        </Link>
-        <Link href="/play" className="auth-guest-pill">
-          {t('auth.login.playAsGuest')}
-        </Link>
+      <div className={styles.footerCenter}>
+        <button
+          type="button"
+          className={styles.ghostLinkBtn}
+          disabled={submitting}
+          onClick={onContinueGuest}
+        >
+          {t('auth.deck.continueGuest')}
+        </button>
       </div>
 
       <IdentitySwitchDialog

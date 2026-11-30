@@ -27,10 +27,14 @@ test.afterEach(async ({ page, context }) => {
 });
 
 async function login(page: Page, email = 'demo@example.test', password = 'DuoQuest!123') {
-  await page.goto('/login');
-  await page.getByLabel('Email', { exact: true }).fill(email);
-  await page.getByLabel('Mật khẩu', { exact: true }).fill(password);
+  await page.goto('/');
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await dialog.getByLabel('Email', { exact: true }).fill(email);
+  await dialog.getByLabel('Mật khẩu', { exact: true }).fill(password);
+  await dialog.getByRole('button', { name: 'Đăng nhập →', exact: true }).click();
+  await expect(dialog).toBeHidden();
   await expect(page).toHaveURL('/');
 }
 
@@ -631,24 +635,29 @@ test('uses mock shop, profile and imported pack without requesting remote images
   await openPanel(page);
   await page.getByRole('button', { name: 'Đặt lại', exact: true }).click();
   await expect(page).toHaveURL('/');
-  await expect(page.getByRole('link', { name: 'Đăng nhập', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Đăng nhập', exact: true })).toBeVisible();
 });
 
 test('registers, changes and resets a sample account in one tab', async ({ page }) => {
   const email = 'new-player@example.test';
-  await page.goto('/register');
-  await page.getByLabel('Email', { exact: true }).fill(email);
-  await page.getByRole('button', { name: 'Gửi mã', exact: true }).click();
-  const otp = page.getByLabel('Mã xác minh 6 số');
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('tab', { name: 'Tạo tài khoản', exact: true }).click();
+  await dialog.getByLabel('Email', { exact: true }).fill(email);
+  await dialog.getByRole('button', { name: 'Gửi mã xác minh →', exact: true }).click();
+  const otp = dialog.getByLabel('Mã xác minh 6 số');
   await otp.fill('111111');
-  await page.getByRole('button', { name: 'Xác minh mã', exact: true }).click();
-  await expect(page.getByText(/Mã không đúng/)).toBeVisible();
+  await dialog.getByRole('button', { name: 'Lật sang bước cuối →', exact: true }).click();
+  await expect(dialog.getByText(/Mã không đúng/)).toBeVisible();
   await otp.fill('123456');
-  await page.getByRole('button', { name: 'Xác minh mã', exact: true }).click();
-  await page.getByLabel('Nickname', { exact: true }).fill('Linh Demo');
-  await page.getByLabel('Mật khẩu', { exact: true }).fill('LabAccount!1');
-  await page.getByLabel('Xác nhận mật khẩu', { exact: true }).fill('LabAccount!1');
-  await page.getByRole('button', { name: 'Tạo tài khoản', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Lật sang bước cuối →', exact: true }).click();
+  await dialog.getByLabel('Nickname', { exact: true }).fill('Linh Demo');
+  await dialog.getByLabel('Mật khẩu', { exact: true }).fill('LabAccount!1');
+  await dialog.getByLabel('Xác nhận mật khẩu', { exact: true }).fill('LabAccount!1');
+  await dialog.getByRole('button', { name: 'Tạo tài khoản & vào chơi →', exact: true }).click();
+  await expect(dialog).toBeHidden();
   await expect(page).toHaveURL('/');
 
   await page.getByRole('link', { name: 'Hồ sơ của Linh Demo' }).click();
@@ -661,23 +670,22 @@ test('registers, changes and resets a sample account in one tab', async ({ page 
   await page.getByRole('button', { name: 'Đăng xuất', exact: true }).click();
   await expect(page).toHaveURL('/');
 
-  await page.getByRole('link', { name: 'Đăng nhập', exact: true }).click();
-  await expect(page).toHaveURL('/login');
-  await page.getByRole('link', { name: /Quên mật khẩu/ }).click();
-  await expect(page).toHaveURL('/forgot-password');
-  await page.getByLabel('Email', { exact: true }).fill(email);
-  await page.getByRole('button', { name: 'Gửi mã', exact: true }).click();
-  await otp.fill('123456');
-  await page.getByRole('button', { name: 'Xác minh mã', exact: true }).click();
-  await page.getByLabel('Mật khẩu', { exact: true }).fill('LabAccount!3');
-  await page.getByLabel('Xác nhận mật khẩu', { exact: true }).fill('LabAccount!3');
-  await page.getByRole('button', { name: 'Lưu mật khẩu', exact: true }).click();
-  await expect(page.getByText(/Mật khẩu đã được đặt lại/)).toBeVisible();
-  await page.getByRole('link', { name: 'Đăng nhập', exact: true }).click();
-  await expect(page).toHaveURL('/login');
-  await page.getByLabel('Email', { exact: true }).fill(email);
-  await page.getByLabel('Mật khẩu', { exact: true }).fill('LabAccount!3');
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: /Quên mật khẩu/ }).click();
+  await dialog.getByLabel('Email', { exact: true }).fill(email);
+  await dialog.getByRole('button', { name: 'Gửi mã xác minh →', exact: true }).click();
+  await otp.fill('123456');
+  await dialog.getByRole('button', { name: 'Lật sang bước cuối →', exact: true }).click();
+  await dialog.getByLabel('Mật khẩu', { exact: true }).fill('LabAccount!3');
+  await dialog.getByLabel('Xác nhận mật khẩu', { exact: true }).fill('LabAccount!3');
+  await dialog.getByRole('button', { name: 'Lưu mật khẩu', exact: true }).click();
+  await expect(dialog.getByText(/Mật khẩu đã được đặt lại/)).toBeVisible();
+  await dialog.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+  await dialog.getByLabel('Email', { exact: true }).fill(email);
+  await dialog.getByLabel('Mật khẩu', { exact: true }).fill('LabAccount!3');
+  await dialog.getByRole('button', { name: 'Đăng nhập →', exact: true }).click();
+  await expect(dialog).toBeHidden();
   await expect(page.getByRole('link', { name: 'Hồ sơ của Linh Demo' })).toBeVisible();
 });
 
@@ -818,9 +826,10 @@ test('renders minimalist cosmic guest entry on /play and enters lobby cleanly', 
     await page.goto('/play');
     await expect(page.getByRole('heading', { name: 'Quiz Battle', exact: true })).toBeVisible();
     await expect(page.getByLabel('Biệt danh')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Vào sân chơi →' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Đăng nhập', exact: true }).last()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Tạo tài khoản', exact: true })).toBeVisible();
+    const entry = page.locator('[data-cosmic-entry="true"]');
+    await expect(entry.getByRole('button', { name: 'Vào sân chơi →' })).toBeVisible();
+    await expect(entry.getByRole('button', { name: 'Đăng nhập', exact: true })).toBeVisible();
+    await expect(entry.getByRole('button', { name: 'Tạo tài khoản', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       viewport.width,
     );
@@ -834,5 +843,95 @@ test('renders minimalist cosmic guest entry on /play and enters lobby cleanly', 
   await page.setViewportSize({ width: 1366, height: 680 });
   await page.getByLabel('Biệt danh').fill('Phi Hành Gia');
   await page.getByRole('button', { name: 'Vào sân chơi →' }).click();
+  await expect(page.getByRole('heading', { name: 'Sảnh Quiz Battle' })).toBeVisible();
+});
+
+test('opens 3D card deck auth modal on /play, fans/flips 3 registration steps, and lands directly in lobby', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/play');
+
+  // 1. Open from hero button without leaving /play, verify single card state & Escape dismiss.
+  const entry = page.locator('[data-cosmic-entry="true"]');
+  const heroLoginBtn = entry.getByRole('button', { name: 'Đăng nhập', exact: true });
+  await heroLoginBtn.click();
+  await expect(page).toHaveURL('/play');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveAttribute('data-deck-state', 'single');
+  await expect(dialog).toHaveAttribute('data-back-cards', '0');
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL('/play');
+
+  // 2. Open from SiteHeader button while on /play -> still opens in-page popup.
+  await page
+    .locator('#site-header')
+    .getByRole('button', { name: 'Đăng nhập', exact: true })
+    .click();
+  await expect(page).toHaveURL('/play');
+  await expect(dialog).toBeVisible();
+
+  // 3. Switch Login <-> Register to verify fan-out and gather-in states.
+  await dialog.getByRole('tab', { name: 'Tạo tài khoản', exact: true }).click();
+  await expect(dialog).toHaveAttribute('data-deck-state', 'fanned');
+  await expect(dialog).toHaveAttribute('data-back-cards', '2');
+
+  await dialog.getByRole('tab', { name: 'Đăng nhập', exact: true }).click();
+  await expect(dialog).toHaveAttribute('data-deck-state', 'single');
+  await expect(dialog).toHaveAttribute('data-back-cards', '0');
+
+  // 4. Complete full 3-card registration flow (including pulling back once from Step 2 -> Step 1).
+  await dialog.getByRole('tab', { name: 'Tạo tài khoản', exact: true }).click();
+  await expect(dialog.getByText('Lá bài 1 / 3 · Email')).toBeVisible();
+  await dialog.getByLabel('Email', { exact: true }).fill('deck-player@example.test');
+  await dialog.getByRole('button', { name: 'Gửi mã xác minh →' }).click();
+
+  await expect(dialog.getByText('Lá bài 2 / 3 · Xác minh')).toBeVisible();
+  await expect(dialog).toHaveAttribute('data-back-cards', '1');
+
+  // Test pulling back previous card.
+  await dialog.getByRole('button', { name: '← Rút lại lá trước' }).click();
+  await expect(dialog.getByText('Lá bài 1 / 3 · Email')).toBeVisible();
+  await expect(dialog).toHaveAttribute('data-back-cards', '2');
+
+  // Re-submit Step 1 -> Step 2 -> Step 3.
+  await dialog.getByRole('button', { name: 'Gửi mã xác minh →' }).click();
+  await expect(dialog.getByText('Lá bài 2 / 3 · Xác minh')).toBeVisible();
+  await dialog.getByLabel('Mã xác minh 6 số').fill('123456');
+  await dialog.getByRole('button', { name: 'Lật sang bước cuối →' }).click();
+
+  await expect(dialog.getByText('Lá bài 3 / 3 · Hoàn tất')).toBeVisible();
+  await expect(dialog).toHaveAttribute('data-back-cards', '0');
+  await dialog.getByLabel('Nickname', { exact: true }).fill('Bài Thủ Demo');
+  await dialog.getByLabel('Mật khẩu', { exact: true }).fill('DeckCard!123');
+  await dialog.getByLabel('Xác nhận mật khẩu', { exact: true }).fill('DeckCard!123');
+  await dialog.getByRole('button', { name: 'Tạo tài khoản & vào chơi →' }).click();
+
+  // Lands directly in Quiz Battle lobby on /play (NOT `/`).
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL('/play');
+  await expect(page.getByRole('heading', { name: 'Sảnh Quiz Battle' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Hồ sơ của Bài Thủ Demo' })).toBeVisible();
+
+  // 5. Verify mobile viewport + reduced motion + direct in-modal login into /play lobby.
+  await page.reload();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/play');
+  await page
+    .locator('[data-cosmic-entry="true"]')
+    .getByRole('button', { name: 'Đăng nhập', exact: true })
+    .click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveCSS('animation-name', 'none');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await dialog.getByLabel('Email', { exact: true }).fill('demo@example.test');
+  await dialog.getByLabel('Mật khẩu', { exact: true }).fill('DuoQuest!123');
+  await dialog.getByRole('button', { name: 'Đăng nhập →' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL('/play');
   await expect(page.getByRole('heading', { name: 'Sảnh Quiz Battle' })).toBeVisible();
 });

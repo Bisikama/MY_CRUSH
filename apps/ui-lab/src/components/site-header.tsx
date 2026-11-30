@@ -6,6 +6,7 @@ import { useState, type MouseEvent } from 'react';
 import { useI18n } from '../i18n';
 import { usePlatform } from '../providers/platform-provider';
 import { shouldConfirmLeaveOnNavigation } from '../features/hub/room-banner.utils';
+import { useAuthModalStore } from '../features/auth/deck-modal';
 import { LanguageSwitcher } from './language-switcher';
 
 export function SiteHeader() {
@@ -25,6 +26,7 @@ export function SiteHeader() {
   } = usePlatform();
 
   const [roomAuthWarningCode, setRoomAuthWarningCode] = useState<string | null>(null);
+  const openAuthModal = useAuthModalStore((state) => state.openModal);
 
   const activeStatus = room?.status ?? currentRoom?.status;
   const activeCode = room?.code ?? currentRoom?.code;
@@ -47,27 +49,13 @@ export function SiteHeader() {
     }
   }
 
-  function handleAuthActionClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    ) {
-      return;
-    }
+  function handleOpenAuth(tab: 'login' | 'register') {
     if (currentRoom) {
-      event.preventDefault();
       setRoomAuthWarningCode(currentRoom.code);
       return;
     }
     setRoomAuthWarningCode(null);
-    if (shouldConfirmLeaveOnNavigation(pathname, href, activeStatus, activeCode)) {
-      event.preventDefault();
-      navigateSafely(href);
-    }
+    openAuthModal(tab);
   }
 
   const isHubActive = pathname === '/';
@@ -138,13 +126,13 @@ export function SiteHeader() {
             </button>
           ) : !identity ? (
             localHost ? (
-              <Link
-                href="/login"
+              <button
+                type="button"
                 className="lavender-auth-cta"
-                onClick={(e) => handleAuthActionClick(e, '/login')}
+                onClick={() => handleOpenAuth('login')}
               >
                 {t('nav.login')}
-              </Link>
+              </button>
             ) : (
               <Link
                 href="/play"
@@ -180,20 +168,20 @@ export function SiteHeader() {
 
               {identity.kind === 'guest' && localHost && (
                 <>
-                  <Link
-                    href="/register"
+                  <button
+                    type="button"
                     className="lavender-upgrade-link"
-                    onClick={(e) => handleAuthActionClick(e, '/register')}
+                    onClick={() => handleOpenAuth('register')}
                   >
                     {t('nav.upgradeAccount')}
-                  </Link>
-                  <Link
-                    href="/login"
+                  </button>
+                  <button
+                    type="button"
                     className="lavender-signin-link"
-                    onClick={(e) => handleAuthActionClick(e, '/login')}
+                    onClick={() => handleOpenAuth('login')}
                   >
                     {t('nav.login')}
-                  </Link>
+                  </button>
                 </>
               )}
 

@@ -5,8 +5,14 @@ import { useCallback, useRef, useState } from 'react';
 import { authChanged, type GameIdentity } from '../../../lib/client';
 import { loginWithPassword } from '../auth-api';
 
-export function useLogin(identity: GameIdentity | null) {
+export interface UseLoginOptions {
+  /** Custom handler invoked after login succeeds (replaces default `router.replace('/')`). */
+  onSuccess?: () => void;
+}
+
+export function useLogin(identity: GameIdentity | null, options?: UseLoginOptions) {
   const router = useRouter();
+  const onSuccess = options?.onSuccess;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -25,7 +31,11 @@ export function useLogin(identity: GameIdentity | null) {
         setPassword('');
         setConfirmSwitchOpen(false);
         authChanged();
-        router.replace('/');
+        if (onSuccess) {
+          onSuccess();
+        } else {
+          router.replace('/');
+        }
       } catch (cause) {
         setConfirmSwitchOpen(false);
         setError(cause instanceof Error ? cause.message : 'Không thể hoàn thành yêu cầu.');
@@ -34,7 +44,7 @@ export function useLogin(identity: GameIdentity | null) {
         setSubmitting(false);
       }
     },
-    [router],
+    [onSuccess, router],
   );
 
   const requestSubmit = useCallback(() => {
