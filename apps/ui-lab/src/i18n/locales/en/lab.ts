@@ -16,4 +16,6 @@ export const enLab: TranslationDictionary['lab'] = {
   skeletonOff: 'Preview Skeleton',
   triggerTransition: 'Test Transition',
   transitionSampleLabel: 'Switching scene…',
+  adminOn: 'Admin Role: On',
+  adminOff: 'Enable Demo Admin',
 };

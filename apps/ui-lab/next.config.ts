@@ -2,7 +2,12 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   agentRules: false,
-  transpilePackages: ['@duoquest/shared-types', '@duoquest/game-core', '@duoquest/game-quiz'],
+  transpilePackages: [
+    '@duoquest/shared-types',
+    '@duoquest/game-core',
+    '@duoquest/game-quiz',
+    '@duoquest/ui-characters',
+  ],
   async headers() {
     return [
       {

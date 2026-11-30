@@ -4,6 +4,7 @@ export const viNav = {
   quizBattle: 'Quiz Battle',
   packs: 'Bộ câu hỏi',
   shop: 'Shop',
+  admin: 'Quản trị',
   loading: 'Đang tải…',
   retrySession: 'Thử lại phiên',
   retryCoins: 'Thử lại Coins',

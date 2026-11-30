@@ -11,6 +11,7 @@
   "dependencies": {
     "@duoquest/shared-types": "workspace:*",
     "@duoquest/ui": "workspace:*",
+    "@duoquest/ui-characters": "workspace:*",
     "next": "16.4.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

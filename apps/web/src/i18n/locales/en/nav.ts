@@ -6,6 +6,7 @@ export const enNav: TranslationDictionary['nav'] = {
   quizBattle: 'Quiz Battle',
   packs: 'Question Packs',
   shop: 'Shop',
+  admin: 'Admin',
   loading: 'Loading…',
   retrySession: 'Retry session',
   retryCoins: 'Retry Coins',

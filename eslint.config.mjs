@@ -38,6 +38,25 @@ export default tseslint.config(
     },
   },
   {
+    files: ['packages/ui-characters/src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            '@prisma/*',
+            '@nestjs/*',
+            'socket.io*',
+            'next/*',
+            '@duoquest/web',
+            '@duoquest/ui-lab',
+            '**/apps/**',
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['apps/web/**/*.ts', 'apps/web/**/*.tsx', 'packages/ui/**/*.tsx'],
     rules: {
       'no-restricted-imports': [

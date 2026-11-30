@@ -6,8 +6,22 @@ export function DistantGreenTractor() {
   return (
     <g transform="translate(625 538) scale(0.58)">
       <ellipse cx="14" cy="36" rx="48" ry="8" fill="#468A34" fillOpacity="0.3" />
-      <circle className={styles.tractorSmokeA} cx="31" cy="-20" r="6.5" fill="#FFFFFF" fillOpacity="0.75" />
-      <circle className={styles.tractorSmokeB} cx="29" cy="-24" r="5" fill="#F8FAFC" fillOpacity="0.65" />
+      <circle
+        className={styles.tractorSmokeA}
+        cx="31"
+        cy="-20"
+        r="6.5"
+        fill="#FFFFFF"
+        fillOpacity="0.75"
+      />
+      <circle
+        className={styles.tractorSmokeB}
+        cx="29"
+        cy="-24"
+        r="5"
+        fill="#F8FAFC"
+        fillOpacity="0.65"
+      />
       <g className={styles.tractorChug}>
         <circle cx="8" cy="-16" r="8" fill="#F2C094" />
         <ellipse cx="8" cy="-23" rx="14" ry="4" fill="#E3B24C" />
@@ -34,9 +48,23 @@ export function FarmWindmill() {
       <rect x="14" y="46" width="18" height="11" rx="2" fill="#86858A" />
       <rect x="22" y="64" width="16" height="10" rx="2" fill="#86858A" />
       {/* Wooden Tapered Tower */}
-      <path d="M-38 38 L-24 -68 L24 -68 L38 38 Z" fill="#A6754B" stroke="#7A5230" strokeWidth="2.2" />
+      <path
+        d="M-38 38 L-24 -68 L24 -68 L38 38 Z"
+        fill="#A6754B"
+        stroke="#7A5230"
+        strokeWidth="2.2"
+      />
       {[-50, -30, -10, 10, 26].map((wy) => (
-        <line key={wy} x1="-30" y1={wy} x2="30" y2={wy} stroke="#845A36" strokeWidth="1.5" strokeOpacity="0.45" />
+        <line
+          key={wy}
+          x1="-30"
+          y1={wy}
+          x2="30"
+          y2={wy}
+          stroke="#845A36"
+          strokeWidth="1.5"
+          strokeOpacity="0.45"
+        />
       ))}
       {/* Roof Cap & Arched Door */}
       <path d="M-28 -66 C-28 -96 28 -96 28 -66 Z" fill="#7D4E2D" />
@@ -82,7 +110,16 @@ export function RedBarnHomestead() {
         <ellipse cx="-8" cy="84" rx="164" ry="24" fill="url(#dirtPathGrad)" />
 
         {/* Silver Silo */}
-        <rect x="92" y="-124" width="68" height="196" rx="8" fill="#BFC7CF" stroke="#96A1AB" strokeWidth="2" />
+        <rect
+          x="92"
+          y="-124"
+          width="68"
+          height="196"
+          rx="8"
+          fill="#BFC7CF"
+          stroke="#96A1AB"
+          strokeWidth="2"
+        />
         <path d="M90 -120 C90 -160 162 -160 162 -120 Z" fill="#9BA6B0" />
         {[-86, -50, -14, 22, 54].map((sy) => (
           <line key={sy} x1="92" y1={sy} x2="160" y2={sy} stroke="#98A3AD" strokeWidth="2.5" />
@@ -96,7 +133,16 @@ export function RedBarnHomestead() {
           strokeWidth="2.5"
         />
         {[-98, -66, -34, 34, 66, 98].map((lx) => (
-          <line key={lx} x1={lx} y1="-44" x2={lx} y2="70" stroke="#8C1D20" strokeWidth="1.8" strokeOpacity="0.45" />
+          <line
+            key={lx}
+            x1={lx}
+            y1="-44"
+            x2={lx}
+            y2="70"
+            stroke="#8C1D20"
+            strokeWidth="1.8"
+            strokeOpacity="0.45"
+          />
         ))}
 
         {/* Dark Red Gambrel Roof */}
@@ -106,12 +152,34 @@ export function RedBarnHomestead() {
         />
 
         {/* Hayloft Window with Golden Hay */}
-        <rect x="-36" y="-96" width="72" height="44" rx="5" fill="#4A1F18" stroke="#F4ECE1" strokeWidth="4" />
+        <rect
+          x="-36"
+          y="-96"
+          width="72"
+          height="44"
+          rx="5"
+          fill="#4A1F18"
+          stroke="#F4ECE1"
+          strokeWidth="4"
+        />
         <path d="M-32 -54 Q-16 -84 0 -68 Q16 -88 32 -54 Z" fill="url(#hayGrad)" />
-        <path d="M-22 -54 L-12 -76 M0 -54 L8 -74 M16 -54 L24 -70" stroke="#C48518" strokeWidth="2" />
+        <path
+          d="M-22 -54 L-12 -76 M0 -54 L8 -74 M16 -54 L24 -70"
+          stroke="#C48518"
+          strokeWidth="2"
+        />
 
         {/* Wooden Double X Barn Door */}
-        <rect x="-52" y="-18" width="104" height="90" rx="4" fill="#B57B4C" stroke="#F5EDE0" strokeWidth="4.5" />
+        <rect
+          x="-52"
+          y="-18"
+          width="104"
+          height="90"
+          rx="4"
+          fill="#B57B4C"
+          stroke="#F5EDE0"
+          strokeWidth="4.5"
+        />
         <line x1="0" y1="-18" x2="0" y2="72" stroke="#F5EDE0" strokeWidth="4.5" />
         <line x1="-50" y1="-16" x2="0" y2="70" stroke="#F5EDE0" strokeWidth="4" />
         <line x1="0" y1="-16" x2="-50" y2="70" stroke="#F5EDE0" strokeWidth="4" />
@@ -124,10 +192,27 @@ export function RedBarnHomestead() {
           <ellipse cx="-26" cy="-8" rx="22" ry="14" fill="url(#hayGrad)" />
           <ellipse cx="4" cy="-12" rx="24" ry="16" fill="url(#hayGrad)" />
           <ellipse cx="32" cy="-8" rx="20" ry="13" fill="url(#hayGrad)" />
-          <rect x="-64" y="-4" width="126" height="32" rx="4" fill="#9E6538" stroke="#6E411F" strokeWidth="2" />
+          <rect
+            x="-64"
+            y="-4"
+            width="126"
+            height="32"
+            rx="4"
+            fill="#9E6538"
+            stroke="#6E411F"
+            strokeWidth="2"
+          />
           <line x1="-64" y1="7" x2="62" y2="7" stroke="#7A4A24" strokeWidth="2" />
           <line x1="-64" y1="18" x2="62" y2="18" stroke="#7A4A24" strokeWidth="2" />
-          <line x1="62" y1="22" x2="108" y2="42" stroke="#6E411F" strokeWidth="4" strokeLinecap="round" />
+          <line
+            x1="62"
+            y1="22"
+            x2="108"
+            y2="42"
+            stroke="#6E411F"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
           <circle cx="-36" cy="30" r="17" fill="none" stroke="#6E411F" strokeWidth="4.5" />
           <circle cx="-36" cy="30" r="5" fill="#6E411F" />
           <line x1="-51" y1="30" x2="-21" y2="30" stroke="#6E411F" strokeWidth="2" />
@@ -141,15 +226,30 @@ export function RedBarnHomestead() {
         {/* Round Golden Hay Bales */}
         <g transform="translate(-152 60)">
           <circle cx="0" cy="0" r="22" fill="url(#hayGrad)" stroke="#C98D1E" strokeWidth="2" />
-          <path d="M-10 0 A10 10 0 1 1 10 0 A6 6 0 1 1 -5 2" fill="none" stroke="#C48216" strokeWidth="2" />
+          <path
+            d="M-10 0 A10 10 0 1 1 10 0 A6 6 0 1 1 -5 2"
+            fill="none"
+            stroke="#C48216"
+            strokeWidth="2"
+          />
         </g>
         <g transform="translate(-118 62)">
           <circle cx="0" cy="0" r="20" fill="url(#hayGrad)" stroke="#C98D1E" strokeWidth="2" />
-          <path d="M-9 0 A9 9 0 1 1 9 0 A5 5 0 1 1 -4 2" fill="none" stroke="#C48216" strokeWidth="2" />
+          <path
+            d="M-9 0 A9 9 0 1 1 9 0 A5 5 0 1 1 -4 2"
+            fill="none"
+            stroke="#C48216"
+            strokeWidth="2"
+          />
         </g>
         <g transform="translate(154 62)">
           <circle cx="0" cy="0" r="23" fill="url(#hayGrad)" stroke="#C98D1E" strokeWidth="2" />
-          <path d="M-11 0 A11 11 0 1 1 11 0 A6 6 0 1 1 -5 2" fill="none" stroke="#C48216" strokeWidth="2" />
+          <path
+            d="M-11 0 A11 11 0 1 1 11 0 A6 6 0 1 1 -5 2"
+            fill="none"
+            stroke="#C48216"
+            strokeWidth="2"
+          />
         </g>
       </g>
 
@@ -183,11 +283,34 @@ export function WhiteVineFence() {
   return (
     <g transform="translate(545 636)">
       <ellipse cx="215" cy="54" rx="224" ry="7" fill="#31782D" fillOpacity="0.24" />
-      <rect x="0" y="13" width="430" height="7" rx="3.5" fill="#FFFDF9" stroke="#DFD6C7" strokeWidth="1.2" />
-      <rect x="0" y="33" width="430" height="7" rx="3.5" fill="#FFFDF9" stroke="#DFD6C7" strokeWidth="1.2" />
+      <rect
+        x="0"
+        y="13"
+        width="430"
+        height="7"
+        rx="3.5"
+        fill="#FFFDF9"
+        stroke="#DFD6C7"
+        strokeWidth="1.2"
+      />
+      <rect
+        x="0"
+        y="33"
+        width="430"
+        height="7"
+        rx="3.5"
+        fill="#FFFDF9"
+        stroke="#DFD6C7"
+        strokeWidth="1.2"
+      />
       {[0, 70, 140, 210, 280, 350, 420].map((fx) => (
         <g key={fx} transform={`translate(${fx} 0)`}>
-          <path d="M0 6 L5 0 L10 6 L10 52 L0 52 Z" fill="#FFFFFF" stroke="#DFD6C7" strokeWidth="1.3" />
+          <path
+            d="M0 6 L5 0 L10 6 L10 52 L0 52 Z"
+            fill="#FFFFFF"
+            stroke="#DFD6C7"
+            strokeWidth="1.3"
+          />
           <path d="M-6 53 Q-2 43 2 52 Q6 42 10 52 Q14 44 16 53 Z" fill="#439E40" />
           <circle cx="5" cy="49" r="2.6" fill={fx % 140 === 0 ? '#FF6B8B' : '#74C0FC'} />
         </g>

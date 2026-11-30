@@ -1,0 +1,288 @@
+.studioRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.topBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(139, 108, 224, 0.18);
+  box-shadow: 0 10px 28px rgba(88, 66, 148, 0.07);
+}
+
+.brandBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7857d1;
+  margin: 0;
+}
+
+.studioTitle {
+  font-size: 20px;
+  font-weight: 800;
+  color: #261c45;
+  margin: 0;
+}
+
+.tabList {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #f4effe;
+  border: 1px solid rgba(139, 108, 224, 0.16);
+}
+
+.tabButton {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  color: #4f4175;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.tabButtonActive {
+  background: #6f4ef2;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(111, 78, 242, 0.28);
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.charCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 20px 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(139, 108, 224, 0.18);
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.charCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(111, 78, 242, 0.45);
+  box-shadow: 0 12px 28px rgba(96, 70, 176, 0.12);
+}
+
+.cardStage {
+  width: 100%;
+  height: 156px;
+  border-radius: 16px;
+  background:
+    linear-gradient(rgba(139, 108, 224, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 108, 224, 0.06) 1px, transparent 1px), #faf7ff;
+  background-size: 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardName {
+  font-size: 17px;
+  font-weight: 800;
+  color: #261c45;
+  margin: 4px 0 0;
+}
+
+.cardSummary {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5d517d;
+  margin: 0;
+}
+
+.cardMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.metaPill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f2ecff;
+  color: #5b3ec8;
+}
+
+.inspectorHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.backBtn {
+  border: 1px solid rgba(139, 108, 224, 0.28);
+  background: #ffffff;
+  color: #3d2d6b;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.backBtn:hover {
+  background: #f5f0ff;
+}
+
+.inspectorLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.previewCanvas {
+  min-height: 360px;
+  border-radius: 24px;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(139, 108, 224, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 108, 224, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #fcfaff 0%, #f8f3eb 100%);
+  background-size:
+    24px 24px,
+    24px 24px,
+    100% 100%;
+  border: 1px solid rgba(139, 108, 224, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.controlPanel {
+  border-radius: 24px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(139, 108, 224, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.groupTitle {
+  font-size: 13px;
+  font-weight: 800;
+  color: #35275c;
+  margin: 0;
+}
+
+.pillGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.optionPill {
+  border: 1px solid rgba(139, 108, 224, 0.22);
+  background: #faf7f2;
+  color: #3c2e63;
+  border-radius: 14px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.optionPillActive {
+  background: linear-gradient(135deg, #5c7cfa 0%, #6f4ef2 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(103, 78, 242, 0.26);
+}
+
+.actionBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(139, 108, 224, 0.14);
+}
+
+.secondaryBtn {
+  flex: 1 1 auto;
+  border: 1px solid rgba(139, 108, 224, 0.28);
+  background: #ffffff;
+  color: #3c2e63;
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.styleCycleBtn {
+  flex: 1 1 auto;
+  border: 0;
+  background: #6f4ef2;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sceneSelectorRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 860px) {
+  .inspectorLayout {
+    grid-template-columns: 1fr;
+  }
+}

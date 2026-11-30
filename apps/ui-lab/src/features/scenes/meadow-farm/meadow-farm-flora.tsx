@@ -14,13 +14,36 @@ export function HeritageOakTree({ x, y, scale = 1 }: { x: number; y: number; sca
           fill="url(#oakTrunkGrad)"
         />
         {/* Left & Right upper limbs */}
-        <path d="M-10 -116 C-34 -138 -64 -162 -86 -186 L-72 -198 C-48 -176 -22 -152 -2 -134 Z" fill="url(#oakTrunkGrad)" />
-        <path d="M10 -126 C36 -148 64 -172 84 -194 L96 -180 C74 -158 46 -134 18 -110 Z" fill="url(#oakTrunkGrad)" />
-        <path d="M-2 -154 C-16 -184 -28 -210 -36 -232 L-22 -238 C-14 -214 -2 -188 8 -160 Z" fill="#6B3F25" />
+        <path
+          d="M-10 -116 C-34 -138 -64 -162 -86 -186 L-72 -198 C-48 -176 -22 -152 -2 -134 Z"
+          fill="url(#oakTrunkGrad)"
+        />
+        <path
+          d="M10 -126 C36 -148 64 -172 84 -194 L96 -180 C74 -158 46 -134 18 -110 Z"
+          fill="url(#oakTrunkGrad)"
+        />
+        <path
+          d="M-2 -154 C-16 -184 -28 -210 -36 -232 L-22 -238 C-14 -214 -2 -188 8 -160 Z"
+          fill="#6B3F25"
+        />
 
         {/* Bark grain lines & wood knot */}
-        <path d="M-10 6 C-6 -38 -6 -88 -4 -146" stroke="#532E19" strokeWidth="2.4" strokeLinecap="round" fill="none" opacity="0.55" />
-        <path d="M10 8 C8 -34 7 -80 6 -132" stroke="#8F5938" strokeWidth="2.2" strokeLinecap="round" fill="none" opacity="0.5" />
+        <path
+          d="M-10 6 C-6 -38 -6 -88 -4 -146"
+          stroke="#532E19"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.55"
+        />
+        <path
+          d="M10 8 C8 -34 7 -80 6 -132"
+          stroke="#8F5938"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          fill="none"
+          opacity="0.5"
+        />
         <ellipse cx="2" cy="-64" rx="5.5" ry="8" fill="#532E19" opacity="0.65" />
         <ellipse cx="2" cy="-64" rx="2.5" ry="4.2" fill="#3D2010" opacity="0.65" />
 
@@ -71,7 +94,10 @@ export function HeritageOakTree({ x, y, scale = 1 }: { x: number; y: number; sca
         </g>
 
         {/* Base root grass tuft */}
-        <path d="M-44 15 Q-36 0 -28 12 Q-18 -4 -8 12 Q4 -2 14 12 Q26 -4 34 12 Q42 2 48 15 Z" fill="#4BA440" />
+        <path
+          d="M-44 15 Q-36 0 -28 12 Q-18 -4 -8 12 Q4 -2 14 12 Q26 -4 34 12 Q42 2 48 15 Z"
+          fill="#4BA440"
+        />
       </g>
 
       {/* Gently drifting autumn-green leaves */}
@@ -120,7 +146,13 @@ export function StorybookAppleTree({
         />
         <path d="M-3 -44 L-20 -62 L-15 -67 L0 -52 Z" fill="#78482B" />
         <path d="M3 -48 L20 -64 L24 -59 L6 -42 Z" fill="#78482B" />
-        <path d="M-2 2 C-1 -22 -1 -42 0 -62" stroke="#56301A" strokeWidth="1.8" opacity="0.45" fill="none" />
+        <path
+          d="M-2 2 C-1 -22 -1 -42 0 -62"
+          stroke="#56301A"
+          strokeWidth="1.8"
+          opacity="0.45"
+          fill="none"
+        />
 
         {/* Back shadow canopy */}
         <path
@@ -146,7 +178,14 @@ export function StorybookAppleTree({
                 <circle cx="0" cy="1.2" r="5.6" fill="#2A6B28" fillOpacity="0.3" />
                 <circle cx="0" cy="0" r="5.4" fill="url(#appleGlossGrad)" />
                 <path d="M0 -5 L1.2 -8" stroke="#5C3419" strokeWidth="1.3" strokeLinecap="round" />
-                <ellipse cx="3" cy="-7" rx="2.6" ry="1.3" transform="rotate(-20 3 -7)" fill="#8BE064" />
+                <ellipse
+                  cx="3"
+                  cy="-7"
+                  rx="2.6"
+                  ry="1.3"
+                  transform="rotate(-20 3 -7)"
+                  fill="#8BE064"
+                />
                 <circle cx="-1.8" cy="-1.8" r="1.5" fill="#FFD6DA" fillOpacity="0.85" />
               </g>
             ))}
@@ -163,15 +202,7 @@ export function StorybookAppleTree({
 }
 
 /** Layered organic pine tree with scalloped boughs and sunlit right-side rim. */
-export function StorybookPineTree({
-  x,
-  y,
-  scale = 1,
-}: {
-  x: number;
-  y: number;
-  scale?: number;
-}) {
+export function StorybookPineTree({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       <ellipse cx="0" cy="4" rx="28" ry="6" fill="#2E7034" fillOpacity="0.26" />
@@ -286,16 +317,18 @@ export function BotanicalFlower({
           ? '#4EA8DE'
           : '#FFB703';
   const innerColor =
-    variant === 'poppy'
-      ? '#3D1E24'
-      : variant === 'cornflower'
-        ? '#1D4E89'
-        : '#FB8500';
+    variant === 'poppy' ? '#3D1E24' : variant === 'cornflower' ? '#1D4E89' : '#FB8500';
 
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       {/* Curved stem & serrated leaves */}
-      <path d="M0 0 Q-5 24 0 52" stroke="#2F7D36" strokeWidth="3.6" fill="none" strokeLinecap="round" />
+      <path
+        d="M0 0 Q-5 24 0 52"
+        stroke="#2F7D36"
+        strokeWidth="3.6"
+        fill="none"
+        strokeLinecap="round"
+      />
       <path d="M-2 26 C-14 20 -20 26 -10 34 C-6 36 -2 32 -2 26 Z" fill="#439E46" />
       <path d="M0 34 C12 28 18 34 8 42 C4 44 0 40 0 34 Z" fill="#4EB04E" />
 

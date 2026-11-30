@@ -14,4 +14,6 @@ export const viLab = {
   skeletonOff: 'Xem Skeleton',
   triggerTransition: 'Thử chuyển cảnh',
   transitionSampleLabel: 'Đang chuyển cảnh…',
+  adminOn: 'Quyền Admin: Đang bật',
+  adminOff: 'Bật thử quyền Admin',
 } as const;

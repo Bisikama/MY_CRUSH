@@ -62,6 +62,7 @@ export function SiteHeader() {
   const isQuizActive = pathname === '/play' || Boolean(pathname?.startsWith('/play/'));
   const isPacksActive = pathname === '/packs';
   const isShopActive = pathname === '/shop';
+  const isAdminActive = pathname === '/admin' || Boolean(pathname?.startsWith('/admin/'));
   const isProfileActive = pathname === '/profile';
 
   return (
@@ -107,6 +108,16 @@ export function SiteHeader() {
           >
             {t('nav.shop')}
           </Link>
+          {identity?.role === 'ADMIN' && (
+            <Link
+              href="/admin"
+              className={`lavender-nav-link ${isAdminActive ? 'active' : ''}`}
+              aria-current={isAdminActive ? 'page' : undefined}
+              onClick={(e) => handleNavClick(e, '/admin')}
+            >
+              {t('nav.admin')}
+            </Link>
+          )}
         </nav>
 
         <div className="lavender-account-cluster">

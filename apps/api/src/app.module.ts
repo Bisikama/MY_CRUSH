@@ -6,10 +6,12 @@ import { RealtimeModule } from './modules/realtime/realtime.module';
 import { HealthController } from './modules/health/health.controller';
 import { ShopModule } from './modules/shop/shop.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { AdminModule } from './modules/admin/admin.module';
 @Module({
   imports: [
     PersistenceModule,
     AuthModule,
+    AdminModule,
     PlayersModule,
     QuestionPacksModule,
     RealtimeModule,

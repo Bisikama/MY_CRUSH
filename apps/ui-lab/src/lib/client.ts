@@ -189,6 +189,19 @@ function handleMockRequest(path: string, body: unknown) {
     case '/question-packs/casual-catalog':
       requireIdentity();
       return labCatalog(labData.packs);
+    case '/admin/access': {
+      const admin = requireIdentity();
+      if (admin.role !== 'ADMIN') {
+        throw new ApiError(403, 'FORBIDDEN', 'Bạn không có quyền sử dụng API này.');
+      }
+      return {
+        ok: true,
+        role: 'ADMIN',
+        playerId: admin.playerId,
+        nickname: admin.nickname,
+        email: admin.email,
+      };
+    }
   }
 
   const identity = requireIdentity();

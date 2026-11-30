@@ -46,16 +46,10 @@ export function StorybookDairyCow({
 
       <g transform={flipTransform}>
         {/* Far-side legs (slightly shaded for depth) */}
-        <path
-          d="M-34 8 L-24 8 L-21 24 L-23 36 L-31 36 L-32 24 Z"
-          fill="#DFD6C7"
-        />
+        <path d="M-34 8 L-24 8 L-21 24 L-23 36 L-31 36 L-32 24 Z" fill="#DFD6C7" />
         <path d="M-31 34 L-22 34 L-21 39 L-32 39 Z" fill="#3B3345" />
 
-        <path
-          d="M16 8 L26 8 L28 24 L26 36 L18 36 L17 24 Z"
-          fill="#DFD6C7"
-        />
+        <path d="M16 8 L26 8 L28 24 L26 36 L18 36 L17 24 Z" fill="#DFD6C7" />
         <path d="M18 34 L27 34 L28 39 L17 39 Z" fill="#3B3345" />
 
         {/* Swishing Tail */}
@@ -68,10 +62,7 @@ export function StorybookDairyCow({
               strokeLinecap="round"
               fill="none"
             />
-            <path
-              d="M-13 32 C-18 36 -17 44 -11 46 C-6 44 -7 35 -13 32 Z"
-              fill="#352E3F"
-            />
+            <path d="M-13 32 C-18 36 -17 44 -11 46 C-6 44 -7 35 -13 32 Z" fill="#352E3F" />
           </g>
         </g>
 
@@ -139,8 +130,22 @@ export function StorybookDairyCow({
 
           {/* Flicking Ear */}
           <g className={styles.cowEarFlickRight}>
-            <ellipse cx="42" cy="-23" rx="10" ry="5.2" transform="rotate(-22 42 -23)" fill="#342E3E" />
-            <ellipse cx="42" cy="-23" rx="5.8" ry="2.6" transform="rotate(-22 42 -23)" fill="#FFB8CE" />
+            <ellipse
+              cx="42"
+              cy="-23"
+              rx="10"
+              ry="5.2"
+              transform="rotate(-22 42 -23)"
+              fill="#342E3E"
+            />
+            <ellipse
+              cx="42"
+              cy="-23"
+              rx="5.8"
+              ry="2.6"
+              transform="rotate(-22 42 -23)"
+              fill="#FFB8CE"
+            />
           </g>
 
           {/* Sculpted Head */}
@@ -151,10 +156,7 @@ export function StorybookDairyCow({
             strokeWidth="1.3"
           />
           {/* Forehead dark patch & white blaze */}
-          <path
-            d="M44 -28 C56 -31 68 -27 72 -17 C64 -13 52 -15 44 -28 Z"
-            fill="#342E3E"
-          />
+          <path d="M44 -28 C56 -31 68 -27 72 -17 C64 -13 52 -15 44 -28 Z" fill="#342E3E" />
 
           {/* Blinking Expressive Eyes */}
           <g className={blinkClass}>
@@ -166,14 +168,40 @@ export function StorybookDairyCow({
 
           {/* Soft Rosy Chewing Muzzle + Grass Blade in Mouth */}
           <g className={styles.cowJawChew}>
-            <ellipse cx="70" cy="-2" rx="14" ry="10.5" fill="#FFC2D4" stroke="#F0A3BA" strokeWidth="1" />
+            <ellipse
+              cx="70"
+              cy="-2"
+              rx="14"
+              ry="10.5"
+              fill="#FFC2D4"
+              stroke="#F0A3BA"
+              strokeWidth="1"
+            />
             <ellipse cx="66" cy="-3" rx="2.2" ry="3" transform="rotate(-12 66 -3)" fill="#A84C6C" />
             <ellipse cx="75" cy="-3" rx="2.2" ry="3" transform="rotate(12 75 -3)" fill="#A84C6C" />
-            <path d="M65 3 Q70 6 75 3" stroke="#A84C6C" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+            <path
+              d="M65 3 Q70 6 75 3"
+              stroke="#A84C6C"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              fill="none"
+            />
             {variant === 'hero' && (
               <g className={styles.cowGrassBite}>
-                <path d="M76 3 Q86 6 92 12" stroke="#56BE4B" strokeWidth="2.8" strokeLinecap="round" fill="none" />
-                <path d="M77 4 Q88 1 95 4" stroke="#45A33C" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+                <path
+                  d="M76 3 Q86 6 92 12"
+                  stroke="#56BE4B"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                <path
+                  d="M77 4 Q88 1 95 4"
+                  stroke="#45A33C"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  fill="none"
+                />
               </g>
             )}
           </g>
@@ -194,10 +222,7 @@ export function FluffySheepdog({ x, y, scale = 1 }: { x: number; y: number; scal
         {/* Wagging shaggy tail */}
         <g transform="translate(28 -4)">
           <g className={styles.dogTailHappy}>
-            <path
-              d="M0 0 C12 -8 18 -20 12 -26 C6 -28 2 -16 -4 -6 Z"
-              fill="#6D7786"
-            />
+            <path d="M0 0 C12 -8 18 -20 12 -26 C6 -28 2 -16 -4 -6 Z" fill="#6D7786" />
             <circle cx="11" cy="-23" r="5" fill="#F8F9FA" />
           </g>
         </g>
@@ -214,7 +239,14 @@ export function FluffySheepdog({ x, y, scale = 1 }: { x: number; y: number; scal
         {/* Front galloping legs */}
         <g transform="translate(-20 10)">
           <g className={styles.dogLegsFront}>
-            <ellipse cx="-10" cy="8" rx="10" ry="5.5" transform="rotate(-26 -10 8)" fill="#FFFFFF" />
+            <ellipse
+              cx="-10"
+              cy="8"
+              rx="10"
+              ry="5.5"
+              transform="rotate(-26 -10 8)"
+              fill="#FFFFFF"
+            />
             <ellipse cx="-2" cy="12" rx="9" ry="5" transform="rotate(-14 -2 12)" fill="#DEE2E6" />
           </g>
         </g>
@@ -257,22 +289,25 @@ export function FarmChickenFlock({ x, y }: { x: number; y: number }) {
     <g transform={`translate(${x} ${y})`}>
       {/* Scattered golden corn seeds on grass */}
       {[18, 28, 36, 48, 56, 64].map((gx, idx) => (
-        <ellipse
-          key={gx}
-          cx={gx}
-          cy={28 + (idx % 2) * 4}
-          rx="2.2"
-          ry="1.4"
-          fill="#FFD166"
-        />
+        <ellipse key={gx} cx={gx} cy={28 + (idx % 2) * 4} rx="2.2" ry="1.4" fill="#FFD166" />
       ))}
 
       {/* 1. Proud Colorful Rooster (foraging + fluttering wing) */}
       <g>
         <ellipse cx="0" cy="29" rx="22" ry="5.5" fill="#357D30" fillOpacity="0.28" />
         {/* Legs */}
-        <path d="M-3 19 L-4 29 M-7 29 L0 29" stroke="#E09F3E" strokeWidth="2.4" strokeLinecap="round" />
-        <path d="M5 19 L6 29 M3 29 L10 29" stroke="#E09F3E" strokeWidth="2.4" strokeLinecap="round" />
+        <path
+          d="M-3 19 L-4 29 M-7 29 L0 29"
+          stroke="#E09F3E"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M5 19 L6 29 M3 29 L10 29"
+          stroke="#E09F3E"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
 
         <g className={styles.roosterPeck}>
           {/* Iridescent arched tail plumes */}
@@ -281,7 +316,10 @@ export function FarmChickenFlock({ x, y }: { x: number; y: number }) {
           <path d="M-8 10 C-26 -4 -34 10 -20 16 Z" fill="#2A9D8F" />
 
           {/* Plump rust-orange body & golden neck hackles */}
-          <path d="M-16 8 C-16 -4 8 -6 16 6 C20 16 8 23 -6 22 C-14 21 -16 14 -16 8 Z" fill="#C84630" />
+          <path
+            d="M-16 8 C-16 -4 8 -6 16 6 C20 16 8 23 -6 22 C-14 21 -16 14 -16 8 Z"
+            fill="#C84630"
+          />
           <path d="M6 -6 C14 -6 20 2 16 10 C10 10 4 6 6 -6 Z" fill="#F4A261" />
 
           {/* Fluttering sculpted wing */}
@@ -308,8 +346,18 @@ export function FarmChickenFlock({ x, y }: { x: number; y: number }) {
       {/* 2. Plump Warm Brown Hen (facing left, pecking) */}
       <g transform="translate(82 5)">
         <ellipse cx="0" cy="24" rx="19" ry="4.8" fill="#357D30" fillOpacity="0.26" />
-        <path d="M-3 17 L-4 25 M-7 25 L-1 25" stroke="#E09F3E" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M4 17 L5 25 M2 25 L8 25" stroke="#E09F3E" strokeWidth="2.2" strokeLinecap="round" />
+        <path
+          d="M-3 17 L-4 25 M-7 25 L-1 25"
+          stroke="#E09F3E"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M4 17 L5 25 M2 25 L8 25"
+          stroke="#E09F3E"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
 
         <g className={styles.henPeck}>
           <path d="M12 4 L22 -4 L20 10 L12 12 Z" fill="#8D512D" />
@@ -354,8 +402,24 @@ export function FarmChickenFlock({ x, y }: { x: number; y: number }) {
         <circle cx="-15.5" cy="-11" r="1.2" fill="#1D1E2C" />
         {/* Wooden barrow body */}
         <path d="M-30 4 L30 4 L22 22 L-20 22 Z" fill="#8D5834" stroke="#633B20" strokeWidth="2" />
-        <line x1="-26" y1="14" x2="-48" y2="25" stroke="#633B20" strokeWidth="3.8" strokeLinecap="round" />
-        <line x1="-12" y1="22" x2="-16" y2="34" stroke="#633B20" strokeWidth="3" strokeLinecap="round" />
+        <line
+          x1="-26"
+          y1="14"
+          x2="-48"
+          y2="25"
+          stroke="#633B20"
+          strokeWidth="3.8"
+          strokeLinecap="round"
+        />
+        <line
+          x1="-12"
+          y1="22"
+          x2="-16"
+          y2="34"
+          stroke="#633B20"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
         <circle cx="15" cy="28" r="11.5" fill="#59351E" stroke="#3B2112" strokeWidth="2.5" />
         <circle cx="15" cy="28" r="4" fill="#E3B24C" />
       </g>
@@ -439,7 +503,14 @@ export function FlutteringButterfly({
     <g transform={`translate(${x} ${y})`}>
       <g className={pathClass}>
         <g className={styles.butterflyWingBeat}>
-          <ellipse cx="-6" cy="-5" rx="8" ry="5.5" transform="rotate(-24 -6 -5)" fill={wingPrimary} />
+          <ellipse
+            cx="-6"
+            cy="-5"
+            rx="8"
+            ry="5.5"
+            transform="rotate(-24 -6 -5)"
+            fill={wingPrimary}
+          />
           <ellipse cx="6" cy="-5" rx="8" ry="5.5" transform="rotate(24 6 -5)" fill={wingPrimary} />
           <ellipse cx="-4" cy="2" rx="5.5" ry="4" transform="rotate(18 -4 2)" fill={wingAccent} />
           <ellipse cx="4" cy="2" rx="5.5" ry="4" transform="rotate(-18 4 2)" fill={wingAccent} />

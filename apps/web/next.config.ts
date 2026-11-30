@@ -85,7 +85,7 @@ function buildContentSecurityPolicy(): string {
 
 const config: NextConfig = {
   poweredByHeader: false,
-  transpilePackages: ['@duoquest/shared-types', '@duoquest/ui'],
+  transpilePackages: ['@duoquest/shared-types', '@duoquest/ui', '@duoquest/ui-characters'],
   allowedDevOrigins: collectAllowedDevOrigins(),
   async headers() {
     const securityHeaders = [

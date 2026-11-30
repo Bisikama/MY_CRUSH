@@ -1,0 +1,164 @@
+.actorWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  user-select: none;
+}
+
+.actorBody {
+  transform-origin: 50% 82%;
+  will-change: transform;
+}
+
+.actionIdle {
+  animation: dqCharBreathe 3.2s ease-in-out infinite;
+}
+
+.actionCheer {
+  animation: dqCharCheer 0.85s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+}
+
+.actionWave {
+  animation: dqCharSway 1.6s ease-in-out infinite;
+}
+
+.actionDroop {
+  animation: dqCharDroop 2.4s ease-in-out infinite;
+}
+
+.waveArm {
+  transform-origin: 68% 58%;
+  animation: dqArmWave 0.75s ease-in-out infinite alternate;
+}
+
+.tearLeft {
+  animation: dqTearDrop 1.25s ease-in infinite;
+}
+
+.tearRight {
+  animation: dqTearDrop 1.25s ease-in 0.45s infinite;
+}
+
+.podiumRiseFirst {
+  transform-origin: 50% 100%;
+  animation: dqPodiumRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.podiumRiseSecond {
+  transform-origin: 50% 100%;
+  animation: dqPodiumRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.confettiFloat {
+  animation: dqConfetti 2.8s ease-in-out infinite alternate;
+}
+
+.motionPaused,
+.motionPaused * {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actionIdle,
+  .actionCheer,
+  .actionWave,
+  .actionDroop,
+  .waveArm,
+  .tearLeft,
+  .tearRight,
+  .podiumRiseFirst,
+  .podiumRiseSecond,
+  .confettiFloat {
+    animation: none !important;
+  }
+}
+
+@keyframes dqCharBreathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.015);
+  }
+}
+
+@keyframes dqCharCheer {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  18% {
+    transform: translateY(3px) scale(1.05, 0.94);
+  }
+  52% {
+    transform: translateY(-18px) scale(0.97, 1.04);
+  }
+}
+
+@keyframes dqCharSway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(-3px);
+  }
+}
+
+@keyframes dqCharDroop {
+  0%,
+  100% {
+    transform: translateY(4px) rotate(-1.5deg) scale(0.98, 0.96);
+  }
+  50% {
+    transform: translateY(7px) rotate(1deg) scale(0.99, 0.94);
+  }
+}
+
+@keyframes dqArmWave {
+  0% {
+    transform: rotate(-8deg);
+  }
+  100% {
+    transform: rotate(-34deg);
+  }
+}
+
+@keyframes dqTearDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.75);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(22px) scale(1.05);
+  }
+}
+
+@keyframes dqPodiumRise {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.25) translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1) translateY(0);
+  }
+}
+
+@keyframes dqConfetti {
+  0% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  100% {
+    transform: translateY(-8px) rotate(6deg);
+  }
+}

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useAuthModalStore } from '../features/auth/deck-modal';
-import { demoCode, demoEmail, demoPassword } from '../mock/data';
+import { demoCode, demoEmail, demoPassword, labData } from '../mock/data';
+import { authChanged } from '../lib/client';
 import { labScenes, type LabScene } from '../mock/match';
 import { usePlatform } from '../providers/platform-provider';
 import { useLoadingPreviewStore } from './loading/loading-preview.store';
@@ -27,7 +28,16 @@ export function LabControls() {
     toggleConnection,
     openScene,
     previewPending,
+    identity,
   } = usePlatform();
+  const isAdmin = identity?.role === 'ADMIN';
+
+  function toggleDemoAdmin() {
+    const nextRole = isAdmin ? 'PLAYER' : 'ADMIN';
+    labData.account = { ...labData.account, role: nextRole };
+    labData.identity = labData.account;
+    authChanged();
+  }
   const panel = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -80,6 +90,9 @@ export function LabControls() {
           </button>
           <button type="button" onClick={() => triggerTransition(t('lab.transitionSampleLabel'))}>
             {t('lab.triggerTransition')}
+          </button>
+          <button type="button" aria-pressed={isAdmin} onClick={toggleDemoAdmin}>
+            {isAdmin ? t('lab.adminOn') : t('lab.adminOff')}
           </button>
         </div>
         {canSwitch && (

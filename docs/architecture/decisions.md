@@ -43,6 +43,8 @@
 
 - Gia cố bảo mật cho triển khai Cloudflare Tunnel (2026-11-25). Bổ sung cấu hình `TRUST_PROXY_MODE=cloudflare` (chỉ đọc `CF-Connecting-IP` khi peer TCP là loopback), tự tắt Swagger khi `NODE_ENV=production` (`ENABLE_SWAGGER`), HTTP Security Headers cho cả API và Next.js, cờ `ALLOW_PUBLIC_ACCOUNT_AUTH` + `NEXT_PUBLIC_ALLOW_PUBLIC_ACCOUNT_AUTH` cho phép đăng ký/đăng nhập tài khoản qua đúng `AUTH_WEB_ORIGIN` HTTPS để nâng cấp Guest giữ nguyên tiến trình DB, cùng bộ rate limit/quota chống DoS cho Guest, QuestionPack, Socket.IO, Room theo IP và cache 3 giây cho `/api/health/ready`. Chi tiết tại [hướng dẫn Cloudflare Tunnel](../operations/cloudflare-tunnel-security.md).
 
+- Kho Nhân vật & Hoạt cảnh 2.5D dùng chung và trang Quản trị Studio (2026-11-30, theo yêu cầu chủ dự án). Tách package nội bộ `@duoquest/ui-characters` (`packages/ui-characters`) với hai điểm xuất `.` (runtime nhẹ cho game) và `./studio` (giao diện thiết kế 2 tab `Nhân vật` và `Hoạt cảnh`, nạp động qua `next/dynamic`). Dựng trang `/admin` và `/admin/studio` bảo vệ bằng `@Roles('ADMIN')` (`GET /api/admin/access` trên `apps/api`) và đồng bộ chế độ bật thử Admin trong bảng `Shift + F2` của `apps/ui-lab`. Chi tiết tại [tài liệu Kho Nhân vật & Studio 2.5D](character-and-scene-studio.md).
+
 ## OPEN cần quyết định trước module liên quan
 
 - Khôi phục guest đã mất cookie, gộp hai Player hiện có và quyền sở hữu tiến trình người chơi 2 chung màn hình.

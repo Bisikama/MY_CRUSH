@@ -44,11 +44,7 @@ export function HubWelcomeHero({
             <span>{motionEnabled ? t('hub.sceneMotionOn') : t('hub.sceneMotionOff')}</span>
           </button>
 
-          <button
-            type="button"
-            className={styles.sceneControlBtn}
-            onClick={onEnterScenicPeek}
-          >
+          <button type="button" className={styles.sceneControlBtn} onClick={onEnterScenicPeek}>
             <span aria-hidden="true">🌿</span>
             <span>{t('hub.scenicPeekOn')}</span>
           </button>
