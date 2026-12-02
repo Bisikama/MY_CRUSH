@@ -36,32 +36,36 @@ export function AdminGuard({ children }: { children: ReactNode }) {
 
   if (!hydrated || status === 'checking') {
     return (
-      <div className={styles.guardBox} role="status">
-        <p className={styles.cardDesc}>
-          {locale === 'vi'
-            ? 'Đang kiểm tra quyền Quản trị viên…'
-            : 'Verifying Administrator access…'}
-        </p>
+      <div className={styles.guardWrap}>
+        <div className={styles.guardBox} role="status">
+          <p className={styles.guardDesc}>
+            {locale === 'vi'
+              ? 'Đang kiểm tra quyền Quản trị viên…'
+              : 'Verifying Administrator access…'}
+          </p>
+        </div>
       </div>
     );
   }
 
   if (status !== 'verified' || identity?.role !== 'ADMIN') {
     return (
-      <section className={styles.guardBox} aria-labelledby="admin-denied-title">
-        <span className={styles.roleBadge}>403 · ADMIN ONLY</span>
-        <h1 id="admin-denied-title" className={styles.cardTitle}>
-          {locale === 'vi' ? 'Chỉ dành cho Quản trị viên' : 'Administrator Access Only'}
-        </h1>
-        <p className={styles.cardDesc}>
-          {locale === 'vi'
-            ? 'Tài khoản hiện tại không có quyền truy cập khu vực Quản trị và Xưởng thiết kế.'
-            : 'Your current session does not have permission to open the Admin portal or Design Studio.'}
-        </p>
-        <Link href="/" className={styles.primaryLink}>
-          {locale === 'vi' ? 'Về Trang chủ' : 'Back to Home'}
-        </Link>
-      </section>
+      <div className={styles.guardWrap}>
+        <section className={styles.guardBox} aria-labelledby="admin-denied-title">
+          <span className={styles.roleBadge}>403 · ADMIN ONLY</span>
+          <h1 id="admin-denied-title" className={styles.cardTitle}>
+            {locale === 'vi' ? 'Chỉ dành cho Quản trị viên' : 'Administrator Access Only'}
+          </h1>
+          <p className={styles.guardDesc}>
+            {locale === 'vi'
+              ? 'Tài khoản hiện tại không có quyền truy cập khu vực Quản trị và Xưởng thiết kế.'
+              : 'Your current session does not have permission to open the Admin portal or Design Studio.'}
+          </p>
+          <Link href="/" className={styles.primaryBtn}>
+            {locale === 'vi' ? 'Về trang người chơi' : 'Back to Player Home'}
+          </Link>
+        </section>
+      </div>
     );
   }
 
