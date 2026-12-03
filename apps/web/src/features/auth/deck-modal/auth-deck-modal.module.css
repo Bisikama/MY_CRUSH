@@ -1,0 +1,1021 @@
+/* ============================================================================
+ * DuoQuest Auth Card Deck Modal (Concept 3 — Minimalist White Stacked Deck)
+ * Pure GPU-composited 3D transforms: fan-out / gather-in, face-down 180deg
+ * card flip dismissal, spring rise-to-front, and reduced-motion compliance.
+ * ============================================================================ */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  background: rgba(10, 9, 30, 0.62);
+  backdrop-filter: blur(8px) saturate(1.12);
+  animation: backdropFadeIn 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.backdropClosing {
+  animation: backdropFadeOut 320ms ease forwards;
+}
+
+/* 3D Perspective container for the stacked white deck */
+.deckStage {
+  position: relative;
+  width: min(520px, calc(100vw - 32px));
+  perspective: 1400px;
+  perspective-origin: 50% 44%;
+  transform-style: preserve-3d;
+  animation: deckDealIn 480ms cubic-bezier(0.22, 1.14, 0.36, 1) forwards;
+}
+
+.deckStageClosing {
+  animation: deckTuckOut 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.deckStageCompleting {
+  animation: deckDealComplete 520ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ---------- Fanned Background Deck Cards (Slots A & B) ---------- */
+.backCard {
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 20px 46px rgba(8, 7, 28, 0.3),
+    0 4px 12px rgba(15, 23, 42, 0.08);
+  pointer-events: none;
+  overflow: hidden;
+  will-change: transform, opacity;
+  transition:
+    transform 680ms cubic-bezier(0.28, 1.32, 0.56, 1),
+    opacity 420ms ease;
+}
+
+.backCardRibbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 13px;
+}
+
+.backCardRibbonMint {
+  background: linear-gradient(90deg, #6ee7b7 0%, #34d399 55%, #a7f3d0 100%);
+}
+
+.backCardRibbonLavender {
+  background: linear-gradient(90deg, #c4b5fd 0%, #8b5cf6 55%, #ddd6fe 100%);
+}
+
+.backCardRibbonAmber {
+  background: linear-gradient(90deg, #fde68a 0%, #fdba74 58%, #fed7aa 100%);
+}
+
+.backCardPip {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* Slot A: Next card in the stack */
+.backCardA {
+  z-index: 2;
+  transform: translate3d(0, 6px, -22px) rotate(0deg) scale(0.95);
+  opacity: 0;
+  transition-delay: 75ms;
+}
+
+/* Slot B: Third card in the stack */
+.backCardB {
+  z-index: 1;
+  transform: translate3d(0, 12px, -46px) rotate(0deg) scale(0.91);
+  opacity: 0;
+  transition-delay: 0ms;
+}
+
+/* Fanned state with 2 remaining cards behind (Step 1) */
+.deckStage[data-deck-state='fanned'][data-back-cards='2'] .backCardA {
+  transform: translate3d(-28px, -13px, -18px) rotate(-5deg) scale(0.968);
+  opacity: 0.96;
+  transition-delay: 35ms;
+}
+
+.deckStage[data-deck-state='fanned'][data-back-cards='2'] .backCardB {
+  transform: translate3d(30px, -8px, -38px) rotate(4.6deg) scale(0.935);
+  opacity: 0.92;
+  transition-delay: 130ms;
+}
+
+/* Fanned state with 1 remaining card behind (Step 2) */
+.deckStage[data-deck-state='fanned'][data-back-cards='1'] .backCardA {
+  transform: translate3d(22px, -12px, -18px) rotate(4deg) scale(0.965);
+  opacity: 0.95;
+  transition-delay: 35ms;
+}
+
+.deckStage[data-deck-state='fanned'][data-back-cards='1'] .backCardB {
+  transform: translate3d(0, 10px, -44px) rotate(0deg) scale(0.9);
+  opacity: 0;
+  transition-delay: 0ms;
+}
+
+/* Fanned state with 0 remaining cards (Step 3 — last card in hand) */
+.deckStage[data-deck-state='fanned'][data-back-cards='0'] .backCardA,
+.deckStage[data-deck-state='fanned'][data-back-cards='0'] .backCardB {
+  transform: translate3d(0, 6px, -28px) rotate(0deg) scale(0.94);
+  opacity: 0;
+  transition-delay: 0ms;
+}
+
+/* ---------- Active Front White Card ---------- */
+.frontCard {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  border-radius: 32px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+  font-family: var(--font-hub-body), 'Segoe UI', Arial, sans-serif;
+  box-shadow:
+    0 28px 68px rgba(8, 7, 30, 0.46),
+    0 8px 20px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+  transform-origin: 50% 60%;
+  will-change: transform, opacity;
+}
+
+.frontCardEnterForward {
+  animation: cardRiseToFront 680ms cubic-bezier(0.22, 1.18, 0.36, 1) 70ms both;
+}
+
+.frontCardEnterBackward {
+  animation: cardPullIntoFront 640ms cubic-bezier(0.22, 1.12, 0.36, 1) both;
+}
+
+.cardInner {
+  max-height: min(92dvh, 840px);
+  overflow-y: auto;
+  padding: 28px 34px 30px;
+  scrollbar-width: thin;
+}
+
+/* ---------- 3D Leaving Card Overlay (Face-Down Flip & Dismiss) ---------- */
+.leavingCardLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform-origin: 48% 52%;
+  will-change: transform, opacity;
+}
+
+.leavingCardForward {
+  animation: cardFlipDownDismiss 860ms cubic-bezier(0.26, 0.82, 0.36, 1) forwards;
+}
+
+.leavingCardBackward {
+  animation: cardDismissBackward 640ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.leavingFaceFront,
+.leavingFaceBack {
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.leavingFaceFront {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  box-shadow: 0 24px 54px rgba(8, 7, 30, 0.34);
+  text-align: center;
+}
+
+.leavingDoneBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.leavingDoneCheck {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #16c292 0%, #0ea37c 100%);
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.34);
+}
+
+.leavingDoneTitle {
+  margin: 0;
+  font-family: var(--font-hub-heading), 'Segoe UI', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Crisp Minimalist DuoQuest Card Back revealed during 180deg face-down flip */
+.leavingFaceBack {
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #f3faf7 0%, #e7f6f0 52%, #eef2ff 100%);
+  border: 1.5px solid rgba(16, 185, 129, 0.32);
+  box-shadow: 0 26px 56px rgba(8, 7, 30, 0.42);
+}
+
+.cardBackFrame {
+  position: absolute;
+  inset: 14px;
+  border-radius: 20px;
+  border: 1.5px dashed rgba(16, 185, 129, 0.36);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.72), transparent 72%);
+}
+
+.cardBackCornerTL,
+.cardBackCornerBR {
+  position: absolute;
+  font-size: 13px;
+  font-weight: 800;
+  color: #059669;
+  opacity: 0.72;
+}
+
+.cardBackCornerTL {
+  top: 24px;
+  left: 26px;
+}
+
+.cardBackCornerBR {
+  bottom: 24px;
+  right: 26px;
+}
+
+.cardBackEmblem {
+  position: relative;
+  z-index: 1;
+  width: 92px;
+  height: 92px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #16c292 0%, #0d9488 100%);
+  color: #ffffff;
+  font-family: var(--font-hub-heading), 'Segoe UI', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.4),
+    0 12px 26px rgba(13, 148, 136, 0.32);
+}
+
+/* ---------- Top Controls: Sliding Pill Tabs + Close Button ---------- */
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.tabTrack {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 5px;
+  border-radius: 999px;
+  background: #edf1f7;
+  border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+.tabThumb {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow:
+    0 3px 10px rgba(15, 23, 42, 0.1),
+    0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: transform 480ms cubic-bezier(0.28, 1.32, 0.56, 1);
+  pointer-events: none;
+}
+
+.tabThumbRegister {
+  transform: translateX(100%);
+}
+
+.tabBtn {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #64748b;
+  font-family: var(--font-hub-heading), 'Segoe UI', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 240ms ease;
+}
+
+.tabBtn:hover {
+  color: #1e293b;
+}
+
+.tabBtnActive {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.tabBtn:focus-visible {
+  outline: 2.5px solid #10b981;
+  outline-offset: 2px;
+}
+
+.resetBackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #334155;
+  font-family: var(--font-hub-heading), 'Segoe UI', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 120ms ease;
+}
+
+.resetBackBtn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.resetBackBtn:focus-visible {
+  outline: 2.5px solid #10b981;
+  outline-offset: 2px;
+}
+
+.closeBtn {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 21px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 240ms ease;
+}
+
+.closeBtn:hover:not(:disabled) {
+  background: #e2e8f0;
+  color: #0f172a;
+  transform: rotate(90deg);
+}
+
+.closeBtn:focus-visible {
+  outline: 2.5px solid #10b981;
+  outline-offset: 2px;
+}
+
+/* ---------- Card Step Header (LÁ BÀI X / 3 + Morphing Dots) ---------- */
+.stepRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.stepBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-family: var(--font-hub-heading), 'Segoe UI', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+}
+
+.stepBadgeReset {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.stepDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 800;
+  color: #ffffff;
+  transition:
+    width 440ms cubic-bezier(0.28, 1.36, 0.56, 1),
+    background-color 320ms ease;
+}
+
+.stepDotActive {
+  width: 28px;
+  background: #10b981;
+}
+
+.stepDotActiveReset {
+  width: 28px;
+  background: #7c3aed;
+}
+
+.stepDotDone {
+  width: 18px;
+  height: 18px;
+  background: #10b981;
+}
+
+.stepDotDoneReset {
+  width: 18px;
+  height: 18px;
+  background: #7c3aed;
+}
+
+/* ---------- Typography & Form Content ---------- */
+.viewCrossFade {
+  animation: contentFadeSlide 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.headerBlock {
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-family: var(--font-hub-heading), 'Segoe UI', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.5px;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.48;
+  color: #64748b;
+}
+
+.emailMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.emailMetaValue {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.inlineActionBtn {
+  flex: 0 0 auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #059669;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.inlineActionBtn:hover:not(:disabled) {
+  color: #047857;
+}
+
+.inlineActionBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.infoBanner {
+  margin-bottom: 14px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.errorBox {
+  margin-bottom: 14px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Scoped crisp minimalist white overrides for reused AuthField / PasswordField / OtpInput */
+.deckFieldScope {
+  --auth-text: #0f172a;
+  --auth-muted: #64748b;
+  --auth-border: #dce4ee;
+  --auth-input-bg: #f8fafc;
+  --auth-primary: #10b981;
+  --auth-primary-dark: #059669;
+  --auth-primary-light: rgba(16, 185, 129, 0.28);
+  --auth-error: #dc2626;
+  --auth-success: #059669;
+}
+
+.deckFieldScope :global(.auth-label) {
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.deckFieldScope :global(.auth-input) {
+  min-height: 50px;
+  margin: 0;
+  padding: 11px 16px;
+  border-radius: 16px;
+  border: 1.5px solid #dce4ee;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 15.5px;
+  font-weight: 600;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.deckFieldScope :global(.auth-input-password) {
+  padding-right: 48px;
+}
+
+.deckFieldScope :global(.auth-input:focus) {
+  outline: none;
+  border-color: #10b981;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
+}
+
+.deckFieldScope :global(.auth-password-toggle) {
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  color: #64748b;
+}
+
+.deckFieldScope :global(.auth-password-toggle:hover) {
+  color: #0f172a;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.deckFieldScope :global(.auth-pwd-meter) {
+  margin-top: 6px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  gap: 5px;
+}
+
+.deckFieldScope :global(.auth-pwd-checklist) {
+  gap: 2px;
+  font-size: 12px;
+}
+
+.deckFieldScope :global(.auth-pwd-guidance) {
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+/* Keycap tactile OTP tiles (matching Concept 3 mockup) */
+.deckFieldScope :global(.auth-otp-slots) {
+  gap: 10px;
+}
+
+.deckFieldScope :global(.auth-otp-slot) {
+  height: 62px;
+  border-radius: 16px;
+  border: 1.5px solid #d5dfe9;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-hub-heading), 'Segoe UI', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #e2e8f0;
+  transition:
+    border-color 200ms ease,
+    transform 220ms cubic-bezier(0.34, 1.48, 0.64, 1),
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.deckFieldScope :global(.auth-otp-slot-filled) {
+  background: #ffffff;
+  border-color: #94a3b8;
+  box-shadow: 0 3px 0 #cbd5e1;
+}
+
+.deckFieldScope :global(.auth-otp-slot-active) {
+  background: #ffffff;
+  border-color: #10b981;
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 0 #a7f3d0,
+    0 0 0 4px rgba(16, 185, 129, 0.16);
+}
+
+/* Tactile Emerald Game CTA Button */
+.ctaBtn {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 4px;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #16c292 0%, #0ea37c 100%);
+  color: #ffffff;
+  font-family: var(--font-hub-heading), 'Segoe UI', sans-serif;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 4px 0 #077459,
+    0 10px 22px rgba(16, 185, 129, 0.3);
+  transition:
+    filter 180ms ease,
+    transform 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.ctaBtn:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 5px 0 #077459,
+    0 14px 26px rgba(16, 185, 129, 0.36);
+}
+
+.ctaBtn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #077459,
+    0 6px 14px rgba(16, 185, 129, 0.24);
+}
+
+.ctaBtn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.ctaBtn:focus-visible {
+  outline: 3px solid rgba(16, 185, 129, 0.55);
+  outline-offset: 3px;
+}
+
+/* Footer actions inside card */
+.footerSplit {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.footerCenter {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.ghostLinkBtn {
+  border: 0;
+  padding: 4px 6px;
+  background: transparent;
+  color: #64748b;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.ghostLinkBtn:hover:not(:disabled) {
+  color: #0f172a;
+}
+
+.ghostLinkBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.validityHint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.statusText {
+  margin: 12px 0;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdropFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes deckDealIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) rotate(-1.4deg) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes deckTuckOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.95);
+  }
+}
+
+@keyframes deckDealComplete {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+  45% {
+    opacity: 0.96;
+    transform: translate3d(0, -10px, 24px) rotateX(10deg) scale(1.015);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -34px, -20px) rotateX(16deg) scale(0.9);
+  }
+}
+
+/* Step completed: Flip face-down 180deg showing DQ card back, then slide away */
+@keyframes cardFlipDownDismiss {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 14px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) scale(1);
+  }
+  46% {
+    opacity: 1;
+    transform: translate3d(-8px, -14px, 56px) rotateY(180deg) rotateX(6deg) rotateZ(-5deg)
+      scale(0.97);
+  }
+  66% {
+    opacity: 0.92;
+    transform: translate3d(-18px, 6px, 16px) rotateY(180deg) rotateX(8deg) rotateZ(-7deg)
+      scale(0.93);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-44px, 68px, -36px) rotateY(180deg) rotateX(10deg) rotateZ(-12deg)
+      scale(0.8);
+  }
+}
+
+@keyframes cardRiseToFront {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(-18px, -8px, -24px) rotate(-4deg) scale(0.955);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes cardDismissBackward {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 12px) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(30px, 24px, -24px) rotate(6deg) scale(0.91);
+  }
+}
+
+@keyframes cardPullIntoFront {
+  0% {
+    opacity: 0.75;
+    transform: translate3d(-20px, 12px, 0) rotateY(-18deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes contentFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Mobile Responsive (no horizontal overflow on 360-390px) ---------- */
+@media (max-width: 640px) {
+  .backdrop {
+    padding: 12px 10px;
+  }
+
+  .deckStage {
+    width: min(410px, calc(100vw - 24px));
+  }
+
+  .cardInner {
+    padding: 18px 18px 20px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .deckStage[data-deck-state='fanned'][data-back-cards='2'] .backCardA {
+    transform: translate3d(-9px, -8px, -16px) rotate(-2.4deg) scale(0.975);
+  }
+
+  .deckStage[data-deck-state='fanned'][data-back-cards='2'] .backCardB {
+    transform: translate3d(9px, -5px, -32px) rotate(2.2deg) scale(0.95);
+  }
+
+  .deckStage[data-deck-state='fanned'][data-back-cards='1'] .backCardA {
+    transform: translate3d(8px, -7px, -16px) rotate(2deg) scale(0.975);
+  }
+
+  .deckFieldScope :global(.auth-otp-slots) {
+    gap: 6px;
+  }
+
+  .deckFieldScope :global(.auth-otp-slot) {
+    height: 48px;
+    font-size: 20px;
+  }
+}
+
+/* ---------- Reduced Motion Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .backdropClosing,
+  .deckStage,
+  .deckStageClosing,
+  .deckStageCompleting,
+  .frontCard,
+  .frontCardEnterForward,
+  .frontCardEnterBackward,
+  .leavingCardLayer,
+  .leavingCardForward,
+  .leavingCardBackward,
+  .viewCrossFade {
+    animation-name: none !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .backCard,
+  .tabThumb,
+  .stepDot,
+  .closeBtn,
+  .ctaBtn {
+    transition-duration: 0.01ms !important;
+  }
+}

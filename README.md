@@ -35,7 +35,7 @@ pnpm dev
 
 Docker Compose hiện publish PostgreSQL ở `127.0.0.1:55432`. Nếu lấy cấu hình từ `.env.example` và dùng Compose, đổi cổng trong `DATABASE_URL` cho khớp.
 
-Mở http://localhost:3000/register để đăng ký theo ba bước email → mã sáu số → nickname và mật khẩu. Trang gốc `/` là Game Hub chọn trò chơi; trang `/play` là sảnh Quiz Battle cho phép tạo guest hoặc vào phòng chơi. Có thể tạo tài khoản từ phiên guest trên localhost để giữ tiến trình. Rời phòng đang mở trước khi đăng xuất, nâng cấp hoặc chuyển danh tính.
+Mở http://localhost:3000 hoặc http://localhost:3000/play rồi bấm **Đăng nhập** / **Tạo tài khoản** để mở popup Bộ bài 3D (đăng ký theo ba bước email → mã sáu số → nickname và mật khẩu; hoàn tất trên `/play` sẽ vào thẳng Sảnh Quiz Battle). Trang gốc `/` là Game Hub chọn trò chơi; trang `/play` là sảnh Quiz Battle cho phép tạo guest, đăng nhập/đăng ký hoặc vào phòng chơi. Có thể tạo tài khoản từ phiên guest trên localhost để giữ tiến trình. Rời phòng đang mở trước khi đăng xuất, nâng cấp hoặc chuyển danh tính.
 
 Điền `AUTH_SECRET` và nhóm `SMTP_*`/`MAIL_FROM` theo `.env.example` để gửi OTP thật. Secret gồm ít nhất 32 byte ngẫu nhiên mã hóa base64url. API development có thể sinh secret theo process nếu thiếu cấu hình, nên restart sẽ làm mất hiệu lực flow xác minh đang mở. Dùng cùng hostname localhost giữa web và API.
 

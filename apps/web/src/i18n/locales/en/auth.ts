@@ -2,21 +2,7 @@ import type { TranslationDictionary } from '../../types';
 
 export const enAuth: TranslationDictionary['auth'] = {
   shell: {
-    illustrationAria: 'DuoQuest illustration',
     stepBadge: 'Step {step} / {total}',
-  },
-  illustrations: {
-    loginAlt: '3D clay lavender rabbit and blue bird opening a glowing small door',
-    loginCaption: 'Let’s keep playing!',
-    emailAlt:
-      '3D clay lavender rabbit looking for a key under clouds with blue bird holding a letter',
-    emailCaption: 'Find your key',
-    otpAlt: 'Blue bird delivering a magical verification letter to DuoQuest lavender rabbit',
-    otpCaption: 'Mail has arrived!',
-    passwordAlt: 'Lavender rabbit and blue bird unlocking a new padlock together',
-    passwordCaption: 'A brand-new key',
-    successAlt: 'DuoQuest lavender rabbit and blue bird celebrating beside a golden lock and key',
-    successCaption: 'Safe and locked!',
   },
   login: {
     kicker: 'Sign in',
@@ -104,5 +90,23 @@ export const enAuth: TranslationDictionary['auth'] = {
     passwordMismatch: 'Passwords do not match.',
     passwordChanged: 'Password updated and older sessions signed out.',
     actionFailed: 'Could not complete the action.',
+  },
+  deck: {
+    modeTabsAria: 'Switch authentication mode',
+    closeAria: 'Close account dialog',
+    cardStepBadge: 'Card {step} / {total} · {label}',
+    stepEmailShort: 'Email',
+    stepVerifyShort: 'Verify',
+    stepDetailsShort: 'Finish',
+    cardCompletedLabel: 'Step complete!',
+    loginSubtitle: 'Sign in to keep Coins, XP, and jump straight into play.',
+    registerSubtitle: 'Create an account in 3 quick cards to keep all your progress.',
+    loginCta: 'Sign in →',
+    sendCodeCta: 'Send verification code →',
+    verifyCta: 'Flip to final step →',
+    finishRegisterCta: 'Create account & play →',
+    pullPrevCard: '← Previous card',
+    continueGuest: 'Continue playing as guest',
+    loadingFlow: 'Preparing your deck…',
   },
 };

@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { useI18n } from '../../../i18n';
+import { useAuthModalStore } from '../../auth/deck-modal';
 import { CosmicBrandLockup } from './cosmic-brand-lockup';
 import { CosmicSkyBackdrop } from './cosmic-sky-backdrop';
 import styles from './quiz-guest-entry.module.css';
@@ -57,6 +57,7 @@ export function QuizGuestEntry({
   errorMessage,
 }: QuizGuestEntryProps) {
   const { t } = useI18n();
+  const openAuthModal = useAuthModalStore((state) => state.openModal);
 
   return (
     <>
@@ -69,7 +70,7 @@ export function QuizGuestEntry({
           {code && (
             <div className={styles.invitePill} role="status">
               <span aria-hidden="true">✦</span>
-              <span>{t('quiz.welcome.cardDescWithCode', { code })}</span>
+              <span>{t('quiz.welcome.inviteBadge', { code })}</span>
             </div>
           )}
 
@@ -107,12 +108,20 @@ export function QuizGuestEntry({
 
               {localHost && (
                 <>
-                  <Link href="/login" className={styles.secondaryBtn}>
+                  <button
+                    type="button"
+                    className={styles.secondaryBtn}
+                    onClick={() => openAuthModal('login')}
+                  >
                     {t('nav.login')}
-                  </Link>
-                  <Link href="/register" className={styles.secondaryBtn}>
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.secondaryBtn}
+                    onClick={() => openAuthModal('register')}
+                  >
                     {t('quiz.welcome.registerButton')}
-                  </Link>
+                  </button>
                 </>
               )}
             </div>

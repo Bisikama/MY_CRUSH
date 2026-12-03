@@ -1,19 +1,6 @@
 export const viAuth = {
   shell: {
-    illustrationAria: 'Hình ảnh minh họa DuoQuest',
     stepBadge: 'Bước {step} / {total}',
-  },
-  illustrations: {
-    loginAlt: 'Thỏ tím và chim xanh bằng đất sét 3D mở cánh cửa nhỏ phát sáng',
-    loginCaption: 'Chơi tiếp thôi!',
-    emailAlt: 'Minh họa 3D đất sét thỏ tím tìm chìa khóa dưới đệm mây cùng chim xanh cầm phong bì',
-    emailCaption: 'Tìm lại chìa khóa',
-    otpAlt: 'Chim xanh đưa thư xác minh ma thuật cho thỏ tím DuoQuest',
-    otpCaption: 'Thư đến rồi!',
-    passwordAlt: 'Thỏ tím và chim xanh cùng mở khóa mới',
-    passwordCaption: 'Chìa khóa mới',
-    successAlt: 'Thỏ tím và chim xanh DuoQuest ăn mừng bên ổ khóa và chìa khóa vàng',
-    successCaption: 'Khóa an toàn đã đóng!',
   },
   login: {
     kicker: 'Đăng nhập',
@@ -101,5 +88,23 @@ export const viAuth = {
     passwordMismatch: 'Hai mật khẩu chưa khớp.',
     passwordChanged: 'Đã đổi mật khẩu và đăng xuất các phiên cũ.',
     actionFailed: 'Không thể hoàn thành thao tác.',
+  },
+  deck: {
+    modeTabsAria: 'Chuyển chế độ xác thực',
+    closeAria: 'Đóng hộp thoại tài khoản',
+    cardStepBadge: 'Lá bài {step} / {total} · {label}',
+    stepEmailShort: 'Email',
+    stepVerifyShort: 'Xác minh',
+    stepDetailsShort: 'Hoàn tất',
+    cardCompletedLabel: 'Đã xong bước này!',
+    loginSubtitle: 'Đăng nhập để lưu Coins, XP và vào thẳng sân chơi.',
+    registerSubtitle: 'Tạo tài khoản qua 3 lá bài nhanh để giữ toàn bộ tiến trình.',
+    loginCta: 'Đăng nhập →',
+    sendCodeCta: 'Gửi mã xác minh →',
+    verifyCta: 'Lật sang bước cuối →',
+    finishRegisterCta: 'Tạo tài khoản & vào chơi →',
+    pullPrevCard: '← Rút lại lá trước',
+    continueGuest: 'Chơi tiếp dưới dạng khách',
+    loadingFlow: 'Đang chuẩn bị bộ bài…',
   },
 } as const;

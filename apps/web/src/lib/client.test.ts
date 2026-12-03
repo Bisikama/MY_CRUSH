@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ApiError, SocketError, api, request } from './client';
+import { ApiError, SocketError, api, apiOrigin, request } from './client';
 
 describe('web client error handling', () => {
   afterEach(() => {
@@ -66,5 +66,33 @@ describe('web client error handling', () => {
         message: 'Hết giờ trả lời',
       });
     }
+  });
+});
+
+describe('apiOrigin resolution', () => {
+  const originalApiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    if (originalApiUrl === undefined) delete process.env.NEXT_PUBLIC_API_URL;
+    else process.env.NEXT_PUBLIC_API_URL = originalApiUrl;
+  });
+
+  it('uses port 4000 on local HTTP origins', () => {
+    delete process.env.NEXT_PUBLIC_API_URL;
+    vi.stubGlobal('window', { location: { origin: 'http://192.168.1.25:3000' } });
+    expect(apiOrigin()).toBe('http://192.168.1.25:4000');
+  });
+
+  it('uses same-origin automatically on HTTPS tunnels when NEXT_PUBLIC_API_URL is unset', () => {
+    delete process.env.NEXT_PUBLIC_API_URL;
+    vi.stubGlobal('window', { location: { origin: 'https://demo-room.trycloudflare.com' } });
+    expect(apiOrigin()).toBe('https://demo-room.trycloudflare.com');
+  });
+
+  it('uses window.location.origin when NEXT_PUBLIC_API_URL is set to same-origin', () => {
+    process.env.NEXT_PUBLIC_API_URL = 'same-origin';
+    vi.stubGlobal('window', { location: { origin: 'https://game.example.me' } });
+    expect(apiOrigin()).toBe('https://game.example.me');
   });
 });

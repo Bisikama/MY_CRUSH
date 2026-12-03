@@ -8,6 +8,7 @@ import { useI18n } from '../../../i18n';
 import { api, loadIdentity, onAuthChanged, type GameIdentity } from '../../../lib/client';
 import { usePlatform } from '../../../providers/platform-provider';
 import { AccountSettings } from '../../../features/auth/account-settings';
+import { useAuthModalStore } from '../../../features/auth/deck-modal';
 import {
   formatProfileMatchTime,
   getProfileModeDescriptor,
@@ -199,9 +200,13 @@ export default function ProfilePage() {
                 {t('profile.createGuestCta')}
               </Link>
               {hydrated && localHost && (
-                <Link href="/login" className="site-header-btn site-header-btn--outline">
+                <button
+                  type="button"
+                  className="site-header-btn site-header-btn--outline"
+                  onClick={() => useAuthModalStore.getState().openModal('login')}
+                >
                   {t('profile.loginAccountCta')}
-                </Link>
+                </button>
               )}
             </div>
           )}

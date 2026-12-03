@@ -3,7 +3,7 @@
 > **Mục đích:** Tài liệu hướng dẫn đầy đủ từ bước chuẩn bị ban đầu (setup 1 lần) đến quy trình bật/tắt hằng ngày và gia cố bảo mật khi đưa DuoQuest lên Internet qua Cloudflare Tunnel.
 > **Đối tượng:** Chủ dự án và người vận hành máy host Windows.
 > **Trạng thái:** `current`.
-> **Cập nhật:** 2026-11-25.
+> **Cập nhật:** 2026-12-03.
 > **Liên quan:** [Mục lục](../README.md), [Quyết định kiến trúc](../architecture/decisions.md), [Auth và phân quyền](../features/auth.md).
 
 ---
@@ -192,3 +192,26 @@ Chạy từ thư mục gốc dự án (`D:\SESSION_8\MY_CRUSH`):
 | Quên lưu / lỡ lộ Token Tunnel               | Token chỉ hiện lúc tạo hoặc bị lộ ra ngoài                                      | Vào Tunnel trên Cloudflare → **Rotate token** → dán token mới vào `D:\tools\cloudflared\start-tunnel.ps1`.            |
 
 > **Kế hoạch mở rộng bảo mật (Giai đoạn 2):** Tích hợp **Cloudflare Turnstile (CAPTCHA)** cho luồng tạo Guest và gửi email OTP để chống bot phân tán nhiều IP.
+
+---
+
+## 6. Chế độ Test nhanh không cần Domain (Cloudflare Quick Tunnel)
+
+Nếu bạn chỉ muốn mở thử 1–2 buổi cho bạn bè chơi mà **chưa cần đăng ký tên miền hoặc tài khoản Cloudflare**, dự án có sẵn local reverse proxy (`scripts/tunnel-proxy.mjs`) và script bật/tắt 1 lệnh (`scripts/quick-tunnel.ps1`):
+
+1. Tải `cloudflared.exe` bản portable vào `D:\tools\cloudflared\cloudflared.exe` (xem Bước 2.2 ở trên).
+2. Bật PostgreSQL và build production (1 lần duy nhất):
+   ```powershell
+   pnpm db:up
+   pnpm db:deploy
+   pnpm build
+   ```
+   _(Không cần điền cứng URL vào `apps/web/.env.local`; trên HTTPS, `apiOrigin()` tự động dùng `same-origin` nên không phải rebuild khi đổi link Quick Tunnel.)_
+3. Bật game lên Internet bằng 1 lệnh:
+   ```powershell
+   pnpm tunnel:quick
+   ```
+   Script sẽ tự mở Quick Tunnel (`https://<ngẫu-nhiên>.trycloudflare.com`), truyền đúng URL đó vào `WEB_ORIGINS` / `AUTH_WEB_ORIGIN` cho riêng tiến trình API phiên hiện tại (không sửa file `.env` gốc), rồi bật Proxy (`:8080`), API (`:4000`) và Web (`:3000`).
+4. Khi muốn tắt: nhấn `Ctrl + C` trong cửa sổ PowerShell đang chạy để dừng sạch toàn bộ Tunnel, Proxy, Web và API.
+
+> **Khi nào nên chuyển sang Named Tunnel (Mục 2 ở trên):** Khi bạn muốn giữ **1 đường link cố định** cho nhiều buổi chơi lâu dài, bật WAF/Rate Limit trên Cloudflare Dashboard, hoặc dùng Cloudflare Zero Trust Access.

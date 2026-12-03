@@ -1,9 +1,12 @@
 import type { Ack } from '@duoquest/shared-types';
 
-/** Derive host from the browser: a LAN guest must never call its own localhost. */
+/** Derive API origin from the browser: LAN HTTP uses port 4000; HTTPS tunnels use same-origin. */
 export function apiOrigin() {
-  if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '');
+  const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (configured === 'same-origin') return window.location.origin;
+  if (configured) return configured.replace(/\/$/, '');
   const url = new URL(window.location.origin);
+  if (url.protocol === 'https:') return url.origin;
   url.port = '4000';
   return url.origin;
 }

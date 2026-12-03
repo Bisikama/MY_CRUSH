@@ -1,3 +1,4 @@
+import type { IncomingHttpHeaders } from 'node:http';
 import { Inject, Logger, type OnModuleDestroy } from '@nestjs/common';
 import { WebSocketGateway, WebSocketServer, type OnGatewayInit } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
@@ -32,10 +33,38 @@ type GameSocket = Socket<
   Record<string, never>,
   { principal: Principal; credential: string; clientIp: string; revoked?: boolean }
 >;
+export function isAllowedSocketRequest(
+  headers: IncomingHttpHeaders,
+  allowedOrigins: readonly string[] = webOrigins,
+): boolean {
+  const origin = typeof headers.origin === 'string' ? headers.origin : undefined;
+  if (origin) {
+    return allowedOrigins.includes(origin);
+  }
+  if (typeof headers.upgrade === 'string' && headers.upgrade.toLowerCase() === 'websocket') {
+    return false;
+  }
+  const host = typeof headers.host === 'string' ? headers.host.toLowerCase() : '';
+  if (!host) return false;
+  const matchingOrigin = allowedOrigins.find((allowed) => {
+    try {
+      return new URL(allowed).host.toLowerCase() === host;
+    } catch {
+      return false;
+    }
+  });
+  if (!matchingOrigin) return false;
+  const fetchSite =
+    typeof headers['sec-fetch-site'] === 'string' ? headers['sec-fetch-site'].toLowerCase() : '';
+  if (fetchSite === 'same-origin') return true;
+  if (fetchSite && fetchSite !== 'same-origin') return false;
+  const referer = typeof headers.referer === 'string' ? headers.referer : '';
+  return referer === matchingOrigin || referer.startsWith(`${matchingOrigin}/`);
+}
+
 @WebSocketGateway({
   cors: { origin: webOrigins, credentials: true },
-  allowRequest: (request, callback) =>
-    callback(null, !!request.headers.origin && webOrigins.includes(request.headers.origin)),
+  allowRequest: (request, callback) => callback(null, isAllowedSocketRequest(request.headers)),
   maxHttpBufferSize: 16_384,
   transports: ['websocket', 'polling'],
 })

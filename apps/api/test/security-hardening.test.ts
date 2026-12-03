@@ -14,6 +14,7 @@ import { ROOM_POLICY, RoomsService } from '../src/modules/rooms/rooms.service';
 import { GameRegistry } from '../src/modules/sessions/game-registry';
 import { SessionsService } from '../src/modules/sessions/sessions.service';
 import { AuthGuard } from '../src/modules/auth/auth-guard';
+import { isAllowedSocketRequest } from '../src/modules/realtime/game.gateway';
 import { Reflector } from '@nestjs/core';
 import type { ExecutionContext } from '@nestjs/common';
 import type { AuthSessions } from '../src/modules/auth/auth-session.service';
@@ -239,6 +240,51 @@ describe('Security hardening for Cloudflare Tunnel & Internet exposure', () => {
       expect(await controller.ready()).toEqual({ status: 'ok', database: 'up' });
       expect(await controller.ready()).toEqual({ status: 'ok', database: 'up' });
       expect(queryRaw).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('isAllowedSocketRequest same-origin tunnel compatibility', () => {
+    const allowed = ['https://demo.trycloudflare.com'];
+
+    it('allows same-origin HTTP polling GET when Origin header is omitted by browser', () => {
+      expect(
+        isAllowedSocketRequest(
+          {
+            host: 'demo.trycloudflare.com',
+            'sec-fetch-site': 'same-origin',
+            referer: 'https://demo.trycloudflare.com/play',
+          },
+          allowed,
+        ),
+      ).toBe(true);
+    });
+
+    it('rejects WebSocket upgrade requests missing Origin header', () => {
+      expect(
+        isAllowedSocketRequest(
+          {
+            host: 'demo.trycloudflare.com',
+            upgrade: 'websocket',
+            'sec-fetch-site': 'same-origin',
+          },
+          allowed,
+        ),
+      ).toBe(false);
+    });
+
+    it('rejects cross-site requests and disallowed origins', () => {
+      expect(
+        isAllowedSocketRequest(
+          { host: 'demo.trycloudflare.com', 'sec-fetch-site': 'cross-site' },
+          allowed,
+        ),
+      ).toBe(false);
+      expect(
+        isAllowedSocketRequest(
+          { host: 'demo.trycloudflare.com', origin: 'https://evil.example.com' },
+          allowed,
+        ),
+      ).toBe(false);
     });
   });
 });

@@ -27,16 +27,16 @@ test.afterEach(async ({ page }) => {
   await fixture.close();
 });
 
-test('anonymous profile hydrates and shows the localhost login link', async ({ page }) => {
+test('anonymous profile hydrates and opens the localhost login deck modal', async ({ page }) => {
   fixture.identity = null;
   const pageErrors: Error[] = [];
   page.on('pageerror', (error) => pageErrors.push(error));
 
   await page.goto('/profile');
-  await expect(page.getByRole('link', { name: 'Đăng nhập tài khoản' })).toHaveAttribute(
-    'href',
-    '/login',
-  );
+  const loginButton = page.getByRole('button', { name: 'Đăng nhập tài khoản', exact: true });
+  await expect(loginButton).toBeVisible();
+  await loginButton.click();
+  await expect(page.locator('[data-deck-state="single"][role="dialog"]')).toBeVisible();
   expect(pageErrors).toEqual([]);
 });
 
@@ -293,9 +293,13 @@ test('logout and provider unmount do not reconnect a disposed socket', async ({ 
   const connections = fixture.connections;
   await page.getByRole('button', { name: 'Đăng xuất', exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole('link', { name: 'Đăng nhập', exact: true })).toBeVisible();
+  const headerLoginButton = page.locator('header').getByRole('button', {
+    name: 'Đăng nhập',
+    exact: true,
+  });
+  await expect(headerLoginButton).toBeVisible();
   expect(fixture.connections).toBe(connections);
-  await page.getByRole('link', { name: 'Đăng nhập', exact: true }).click();
-  await expect(page).toHaveURL(/\/login$/);
+  await headerLoginButton.click();
+  await expect(page.locator('[data-deck-state="single"][role="dialog"]')).toBeVisible();
   expect(fixture.connections).toBe(connections);
 });

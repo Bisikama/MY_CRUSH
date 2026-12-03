@@ -25,7 +25,9 @@
     "format:check": "prettier --check .",
     "dev:ui-lab": "pnpm --filter @duoquest/ui-lab dev",
     "build:ui-lab": "pnpm --filter @duoquest/ui-lab build",
-    "test:ui-lab": "playwright test --config apps/ui-lab/playwright.config.ts"
+    "test:ui-lab": "playwright test --config apps/ui-lab/playwright.config.ts",
+    "tunnel:proxy": "node scripts/tunnel-proxy.mjs",
+    "tunnel:quick": "powershell -ExecutionPolicy Bypass -File scripts/quick-tunnel.ps1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
